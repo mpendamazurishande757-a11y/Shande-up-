@@ -1,16 +1,16 @@
 {
   "name": "SHANDE UP",
   "short_name": "SHANDE UP",
-  "description": "SHANDE UP — Short-form vertical video platform",
+  "description": "SHANDE UP - Short-form video app",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "/shande-up-icon.svg",
+      "src": "/IMG-20261208-WA7720.jpg",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
