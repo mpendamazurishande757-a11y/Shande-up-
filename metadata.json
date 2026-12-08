@@ -1,0 +1,6 @@
+{
+  "name": "SHANDE UP",
+  "description": "SHANDE UP — Short-form vertical video platform with LIVE, STEM, Community, Following, and For You feeds, camera creation studio, creator profiles, inbox, and offline playback.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
