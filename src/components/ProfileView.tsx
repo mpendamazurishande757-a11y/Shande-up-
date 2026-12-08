@@ -22,6 +22,7 @@ import { LanguageCode, ProfileTab, UserProfile, VideoItem } from '../types';
 import { ASSET_IMAGES } from '../data/seedData';
 import { formatCount } from '../utils/format';
 import { t } from '../utils/i18n';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface ProfileViewProps {
   user: UserProfile;
@@ -353,6 +354,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           >
             <Share2 className="w-3.5 h-3.5" />
           </button>
+
+          <PWAInstallButton variant="button" />
         </div>
 
         {/* 6. TABS ROW: 6 tabs - Videos grid, Lock private, Repost, Stickers/Effects, Bookmark saved, Heart liked */}

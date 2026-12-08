@@ -4,6 +4,7 @@ import { FeedTab, LanguageCode, SoundTrack, VideoItem } from '../types';
 import { t } from '../utils/i18n';
 import { VideoCard } from './VideoCard';
 import { ShandeUpIcon } from './ShandeUpIcon';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HomeFeedProps {
   videos: VideoItem[];
@@ -174,14 +175,17 @@ export const HomeFeed: React.FC<HomeFeedProps> = ({
             </nav>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            aria-label="Search"
-            className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
-          >
-            <Search className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <PWAInstallButton variant="header" />
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label="Search"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white/10 active:scale-95 transition-all shrink-0"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Offline / Poor Connection Notice */}

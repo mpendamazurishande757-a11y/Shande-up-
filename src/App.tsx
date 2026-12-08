@@ -58,6 +58,7 @@ import {
   ShareSheet,
   SoundSheet,
 } from './components/Sheets';
+import { OfflineIndicator } from './components/PWAInstallButton';
 
 const STORAGE_KEYS = {
   user: 'shande_up_user_v1',
@@ -1549,6 +1550,8 @@ export default function App() {
           {toast}
         </div>
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

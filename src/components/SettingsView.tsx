@@ -51,6 +51,7 @@ import {
 } from 'lucide-react';
 import { AppSettings, LanguageCode, PrivacyAudience, UserProfile } from '../types';
 import { LANGUAGE_OPTIONS } from '../utils/i18n';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const DRAFTS_STORAGE_KEY = 'shande_up_drafts_v1';
 const REPORTS_STORAGE_KEY = 'shande_up_reports_v1';
@@ -2159,6 +2160,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 )}
               </span>
             </button>
+
+            <PWAInstallButton variant="row" />
           </div>
         </section>
       </div>
