@@ -970,7 +970,7 @@ interface ShareSheetProps {
   onIncrementShare: (videoId: string) => void;
 }
 
-export const ShareSheet: React.FC<ShareSheetProps> = ({
+export const SReact.FC
   video,
   threads,
   lang,
