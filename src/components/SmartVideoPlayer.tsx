@@ -279,7 +279,13 @@ export const SmartVideoPlayer: React.FC<SmartVideoPlayerProps> = ({
             isActive && !paused ? 'scale-110' : 'scale-100'
           }`}
           style={{
-            filter: computeCombinedVideoFilterCss(video.filter, video.beauty, video.beautify),
+            filter: computeCombinedVideoFilterCss(
+              video.filter,
+              video.beauty,
+              video.beautify,
+              video.filterStrength ?? 100,
+              video.effect
+            ),
           }}
         />
       )}
@@ -317,13 +323,26 @@ export const SmartVideoPlayer: React.FC<SmartVideoPlayerProps> = ({
             nativeReady ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
-            filter: computeCombinedVideoFilterCss(video.filter, video.beauty, video.beautify),
+            filter: computeCombinedVideoFilterCss(
+              video.filter,
+              video.beauty,
+              video.beautify,
+              video.filterStrength ?? 100,
+              video.effect
+            ),
           }}
         />
       )}
 
       {/* Filter Color Tint & Visual Effect Overlays */}
-      <EffectVisualOverlay filter={video.filter} effect={video.effect} customEffect={video.customEffect} />
+      <EffectVisualOverlay
+        filter={video.filter}
+        filterStrength={video.filterStrength ?? 100}
+        effect={video.effect}
+        customEffect={video.customEffect}
+        beauty={video.beauty}
+        beautyStrength={video.beautify?.smoothSkin ?? (video.beauty ? 65 : 0)}
+      />
 
       {/* Text sticker overlay if creator added text */}
       {video.overlayText && (

@@ -39,6 +39,7 @@ import {
   SOUND_TRACKS,
 } from './data/seedData';
 import { t } from './utils/i18n';
+import { soundEngine } from './utils/audio';
 import { clearMediaBlobs } from './utils/mediaStore';
 import { HomeFeed } from './components/HomeFeed';
 import { FriendsView } from './components/FriendsView';
@@ -67,11 +68,11 @@ const STORAGE_KEYS = {
   accounts: 'shande_up_accounts_v1',
   loggedIn: 'shande_up_logged_in_v1',
   settings: 'shande_up_settings_v1',
-  videos: 'shande_up_videos_v1',
+  videos: 'shande_up_videos_v2',
   creators: 'shande_up_creators_v1',
-  notifs: 'shande_up_notifs_v2',
+  notifs: 'shande_up_notifs_v3',
   threads: 'shande_up_threads_v2',
-  sounds: 'shande_up_sounds_v1',
+  sounds: 'shande_up_sounds_v2',
   favSounds: 'shande_up_fav_sounds_v1',
 };
 
@@ -117,9 +118,13 @@ export default function App() {
     ...INITIAL_SETTINGS,
     ...readStorage<Partial<AppSettings>>(STORAGE_KEYS.settings, INITIAL_SETTINGS),
   }));
-  const [videos, setVideos] = useState<VideoItem[]>(() =>
-    readStorage<VideoItem[]>(STORAGE_KEYS.videos, INITIAL_VIDEOS)
-  );
+  const [videos, setVideos] = useState<VideoItem[]>(() => {
+    const v2 = readStorage<VideoItem[] | null>(STORAGE_KEYS.videos, null);
+    if (v2 && v2.length > 0) return v2;
+    const legacyV1 = readStorage<VideoItem[]>('shande_up_videos_v1', []);
+    const userPosts = legacyV1.filter((v) => v.isUserPost && !INITIAL_VIDEOS.some((iv) => iv.id === v.id));
+    return [...userPosts, ...INITIAL_VIDEOS];
+  });
   const [creators, setCreators] = useState<CreatorSummary[]>(() =>
     readStorage<CreatorSummary[]>(STORAGE_KEYS.creators, INITIAL_CREATORS)
   );
@@ -1233,6 +1238,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
+              soundEngine.unlock();
               setCreateInitialSound(null);
               setShowCreate(true);
             }}
@@ -1285,6 +1291,13 @@ export default function App() {
             <User className={`w-6 h-6 ${bottomTab === 'profile' ? 'fill-current' : ''}`} />
             <span className="text-[10px] tracking-tight">{t(settings.language, 'profile')}</span>
           </button>
+        </div>
+        <div className="flex justify-center pb-1.5 pt-0.5 pointer-events-none">
+          <div
+            className={`w-32 h-1 rounded-full ${
+              isHomeDarkBar ? 'bg-white/90' : 'bg-zinc-900/25 dark:bg-white/80'
+            }`}
+          />
         </div>
       </nav>
 

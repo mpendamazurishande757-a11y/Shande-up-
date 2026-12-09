@@ -114,56 +114,133 @@ const SEED_SOUNDS: SoundTrack[] = [
     category: 'for_you',
     usageCount: 77400,
   },
+  {
+    id: 'snd_what_you_wait',
+    title: 'Contains: What you wait...',
+    artist: 'felista mkwama · Original sound',
+    durationSec: 18,
+    bpm: 118,
+    baseFreq: 233,
+    accentColor: '#FE2C55',
+    coverUrl: 'https://randomuser.me/api/portraits/women/65.jpg',
+    category: 'for_you',
+    usageCount: 41200,
+  },
+  {
+    id: 'snd_dj_kg_mix',
+    title: 'DJ_KG_MIX',
+    artist: 'DJ KG Official Mix',
+    durationSec: 22,
+    bpm: 136,
+    baseFreq: 260,
+    accentColor: '#25F4EE',
+    coverUrl: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=150&auto=format&fit=crop&q=80',
+    category: 'trending',
+    usageCount: 84200,
+  },
+  {
+    id: 'snd_godly',
+    title: 'Godly',
+    artist: 'Omah Lay · Godly',
+    durationSec: 24,
+    bpm: 112,
+    baseFreq: 246.9,
+    accentColor: '#FACC15',
+    coverUrl: 'https://randomuser.me/api/portraits/women/68.jpg',
+    category: 'trending',
+    usageCount: 193000,
+  },
+  {
+    id: 'snd_baba_acoustic',
+    title: 'Baba Acoustic',
+    artist: 'Acoustic Sessions TZ',
+    durationSec: 26,
+    bpm: 102,
+    baseFreq: 196,
+    accentColor: '#F59E0B',
+    coverUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&auto=format&fit=crop&q=80',
+    category: 'for_you',
+    usageCount: 52100,
+  },
+  {
+    id: 'snd_gods_plan',
+    title: "God's Plan",
+    artist: "Drake · God's Plan",
+    durationSec: 28,
+    bpm: 134,
+    baseFreq: 262,
+    accentColor: '#FACC15',
+    coverUrl: 'https://randomuser.me/api/portraits/women/33.jpg',
+    category: 'trending',
+    usageCount: 410000,
+  },
+  {
+    id: 'snd_zego_milly',
+    title: 'ZEGO MILLY',
+    artist: 'ZEGO · Original Sound',
+    durationSec: 22,
+    bpm: 140,
+    baseFreq: 247,
+    accentColor: '#25F4EE',
+    coverUrl: 'https://randomuser.me/api/portraits/women/22.jpg',
+    category: 'trending',
+    usageCount: 128000,
+  },
+  {
+    id: 'snd_bless_alone',
+    title: 'Bless Alone',
+    artist: 'Bless · Original Sound',
+    durationSec: 25,
+    bpm: 120,
+    baseFreq: 233,
+    accentColor: '#A855F7',
+    coverUrl: 'https://randomuser.me/api/portraits/women/17.jpg',
+    category: 'trending',
+    usageCount: 95400,
+  },
+  {
+    id: 'snd_j_killer',
+    title: 'J killer',
+    artist: 'J killer · Phonk Mix',
+    durationSec: 20,
+    bpm: 146,
+    baseFreq: 175,
+    accentColor: '#3B82F6',
+    coverUrl: 'https://randomuser.me/api/portraits/men/36.jpg',
+    category: 'trending',
+    usageCount: 215000,
+  },
 ];
 
 const SEED_VIDEOS: VideoItem[] = [
   {
-    id: 'vid_fyp_1',
-    creatorId: 'cr_zara',
-    creatorName: 'Zara Beats',
-    creatorUsername: 'zara.beats',
-    creatorAvatar: ASSETS.zaraAvatar,
-    creatorFollowers: 48200,
+    id: 'vid_felista_1',
+    creatorId: 'cr_felista',
+    creatorName: 'felista mkwama',
+    creatorUsername: 'felista mkwama',
+    creatorAvatar: 'https://randomuser.me/api/portraits/women/65.jpg',
+    creatorFollowers: 1240,
     isFollowingCreator: false,
-    caption: 'Golden hour freeze on the rooftop before the bass drops. Wait for the spin!',
-    hashtags: ['shandeup', 'dance', 'rooftop', 'fyp'],
-    soundId: 'snd_1',
-    soundTitle: 'Golden Rooftop Groove - Zara Beats',
+    caption: 'Pure vibes leo na wanangu 🔥✨ #shandeup #foryou #tanzania',
+    hashtags: ['shandeup', 'foryou', 'tanzania'],
+    soundId: 'snd_what_you_wait',
+    soundTitle: 'Contains: What you wait...',
     category: 'For You',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-    posterUrl: ASSETS.danceCover,
+    videoUrl: 'https://cdn.coverr.co/videos/coverr-a-woman-dancing-1580/1080p.mp4',
+    posterUrl: 'https://randomuser.me/api/portraits/women/65.jpg',
     sceneTheme: 'dance',
-    accentGradient: ['#1a1008', '#9a3412', '#fbbf24'],
-    likes: 14280,
+    accentGradient: ['#14141b', '#be123c', '#FE2C55'],
+    likes: 7,
     isLiked: false,
-    comments: [
-      {
-        id: 'c1',
-        username: 'kofi.dance',
-        displayName: 'Kofi Motion',
-        avatar: ASSETS.danceCover,
-        text: 'That transition at 0:08 is unreal!',
-        createdAt: '2h',
-        likes: 142,
-      },
-      {
-        id: 'c2',
-        username: 'mass.jr444',
-        displayName: 'mass DN',
-        avatar: ASSETS.massAvatar,
-        text: 'Cleanest rooftop clip this week',
-        createdAt: '1h',
-        likes: 24,
-      },
-    ],
-    shares: 618,
-    saves: 1940,
+    comments: [],
+    shares: 0,
+    saves: 0,
     isSaved: false,
     isReposted: false,
     isOfflineAvailable: true,
-    views: 198400,
-    durationSec: 18,
-    createdAt: '2h ago',
+    views: 128,
+    durationSec: 16,
+    createdAt: 'Just now',
   },
   {
     id: 'vid_stem_1',
@@ -500,10 +577,18 @@ function loadSharedState(): SharedState {
     if (fs.existsSync(STORE_PATH)) {
       const raw = fs.readFileSync(STORE_PATH, 'utf8');
       const parsed = JSON.parse(raw) as Partial<SharedState>;
-      const videos = Array.isArray(parsed.videos) && parsed.videos.length > 0 ? parsed.videos : SEED_VIDEOS;
-      const sounds = Array.isArray(parsed.sounds) && parsed.sounds.length > 0 ? parsed.sounds : SEED_SOUNDS;
+      const videos = Array.isArray(parsed.videos) && parsed.videos.length > 0 ? [...parsed.videos] : [...SEED_VIDEOS];
+      if (!videos.some((v) => v.id === 'vid_felista_1')) {
+        videos.unshift(SEED_VIDEOS[0]);
+      }
+      const existingSounds = Array.isArray(parsed.sounds) && parsed.sounds.length > 0 ? [...parsed.sounds] : [...SEED_SOUNDS];
+      SEED_SOUNDS.forEach((ss) => {
+        if (!existingSounds.some((es) => es.id === ss.id)) {
+          existingSounds.push(ss);
+        }
+      });
       const customEffects = Array.isArray(parsed.customEffects) ? parsed.customEffects : [];
-      return { videos, sounds, customEffects };
+      return { videos, sounds: existingSounds, customEffects };
     }
   } catch {
     // Fall back to seeds on parse failure

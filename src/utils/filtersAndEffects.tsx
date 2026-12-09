@@ -234,10 +234,10 @@ export const CAMERA_FILTERS: CameraFilterDef[] = [
     id: 'vintage',
     category: 'Retro',
     label: 'Vintage',
-    css: 'sepia(0.45) contrast(0.95) brightness(0.95)',
-    swatchColor: '#D6B88C',
-    tintColor: '#B45309',
-    tintOpacity: 0.12,
+    css: 'sepia(0.68) contrast(1.06) brightness(0.96) saturate(1.3)',
+    swatchColor: '#EAB308',
+    tintColor: '#FACC15',
+    tintOpacity: 0.24,
   },
   {
     id: 'film',
@@ -321,16 +321,11 @@ export const CAMERA_FILTERS: CameraFilterDef[] = [
   {
     id: 'warm',
     category: 'Portrait',
-    label: 'Filter Estetik',
-    css: 'sepia(0.4) saturate(1.6) brightness(1.1) contrast(1.1)',
+    label: 'Warm',
+    css: 'sepia(0.38) saturate(1.65) hue-rotate(-10deg) brightness(1.06)',
     swatchColor: '#FB923C',
-  },
-  {
-    id: 'vintage',
-    category: 'Retro',
-    label: 'Vintage',
-    css: 'sepia(0.45) contrast(1.1) brightness(0.95)',
-    swatchColor: '#D97706',
+    tintColor: '#F97316',
+    tintOpacity: 0.25,
   },
   {
     id: 'filter_estetik',
@@ -378,35 +373,41 @@ export const CAMERA_FILTERS: CameraFilterDef[] = [
     id: 'blue' as any,
     category: 'Vibe',
     label: 'Blue Gaze',
-    css: 'hue-rotate(180deg) saturate(2) brightness(1.2)',
+    css: 'saturate(1.2) contrast(1.08) brightness(1.02)',
     swatchColor: '#3B82F6',
+    tintColor: '#2563EB',
+    tintOpacity: 0.28,
   },
   {
     id: 'white_filter' as any,
     category: 'Portrait',
     label: 'Pure White',
-    css: 'brightness(1.6) contrast(0.8)',
+    css: 'brightness(1.45) contrast(0.9)',
     swatchColor: '#FFFFFF',
   },
   {
     id: 'dark_filter' as any,
     category: 'Retro',
-    label: 'Dark Mood',
-    css: 'brightness(0.6) contrast(1.4)',
+    label: 'Dark',
+    css: 'brightness(0.68) contrast(1.52) saturate(1.08)',
     swatchColor: '#1F2937',
+    tintColor: '#0F172A',
+    tintOpacity: 0.22,
   },
   {
     id: 'cool_filter' as any,
     category: 'Vibe',
-    label: 'Cool Neon',
-    css: 'hue-rotate(250deg) saturate(1.5)',
-    swatchColor: '#8B5CF6',
+    label: 'Cool',
+    css: 'saturate(1.12) contrast(1.06) brightness(1.03) hue-rotate(12deg)',
+    swatchColor: '#38BDF8',
+    tintColor: '#0EA5E9',
+    tintOpacity: 0.28,
   },
   {
     id: 'bw_filter' as any,
     category: 'Retro',
     label: 'Black & White',
-    css: 'grayscale(1)',
+    css: 'grayscale(1) contrast(1.25)',
     swatchColor: '#000000',
   },
   {
@@ -483,28 +484,134 @@ export const CAMERA_FILTERS: CameraFilterDef[] = [
   },
 ];
 
+export interface QuickFilterOption {
+  id: VideoFilterId;
+  label: string;
+  swatchColor: string;
+}
+
+export const QUICK_CAMERA_FILTERS: QuickFilterOption[] = [
+  { id: 'none', label: 'Normal', swatchColor: '#FFFFFF' },
+  { id: 'smooth', label: 'Portrait', swatchColor: '#F9E0D9' },
+  { id: 'sunny', label: 'Landscape', swatchColor: '#38BDF8' },
+  { id: 'vivid', label: 'Food', swatchColor: '#FE2C55' },
+  { id: 'vintage', label: 'Vintage', swatchColor: '#EAB308' },
+  { id: 'black_white', label: 'Black & White', swatchColor: '#27272A' },
+  { id: 'warm', label: 'Warm', swatchColor: '#FB923C' },
+  { id: 'cool_filter', label: 'Cool', swatchColor: '#3B82F6' },
+  { id: 'bright', label: 'Bright', swatchColor: '#FEF08A' },
+  { id: 'dark_filter', label: 'Dark', swatchColor: '#0F172A' },
+];
+
 export function getFilterDef(filter?: VideoFilterId): CameraFilterDef | undefined {
   if (!filter || filter === 'none') return undefined;
   return CAMERA_FILTERS.find((f) => f.id === filter);
 }
 
+function scaleCssFilter(css: string, strengthPct: number): string {
+  const s = Math.max(0, Math.min(100, strengthPct)) / 100;
+  if (s === 0) return '';
+  if (s === 1) return css;
+  return css
+    .replace(/([a-z-]+)\(([^)]+)\)/gi, (_, fn: string, rawVal: string) => {
+      const name = fn.toLowerCase();
+      if (name === 'hue-rotate') {
+        const deg = parseFloat(rawVal) || 0;
+        return `hue-rotate(${(deg * s).toFixed(1)}deg)`;
+      }
+      const num = parseFloat(rawVal);
+      if (Number.isNaN(num)) return `${fn}(${rawVal})`;
+      if (name === 'grayscale' || name === 'sepia' || name === 'invert') {
+        return `${fn}(${(num * s).toFixed(2)})`;
+      }
+      if (name === 'blur') {
+        return `${fn}(${(num * s).toFixed(2)}px)`;
+      }
+      // brightness, contrast, saturate interpolate around 1.0
+      const interpolated = 1 + (num - 1) * s;
+      return `${fn}(${interpolated.toFixed(2)})`;
+    })
+    .trim();
+}
+
 export function computeCombinedVideoFilterCss(
   filter?: VideoFilterId,
   beauty?: boolean,
-  beautify?: BeautifySettings
+  beautify?: BeautifySettings,
+  filterStrength = 100,
+  effect?: VideoEffectId
 ): string {
   const fDef = getFilterDef(filter);
   const parts: string[] = [];
-  if (fDef?.css) parts.push(fDef.css);
+  if (fDef?.css) {
+    const scaled = scaleCssFilter(fDef.css, filterStrength);
+    if (scaled) parts.push(scaled);
+  }
+
+  // Effect-specific live CSS filter transformations
+  if (effect === 'modern_art') {
+    parts.push('grayscale(1) contrast(1.38) brightness(0.76)');
+  } else if (effect === 'chrome_heart') {
+    parts.push('grayscale(1) contrast(0.88) brightness(1.1) blur(0.45px)');
+  } else if (effect === 'cartoon_face') {
+    parts.push('saturate(1.85) contrast(1.38) brightness(1.08)');
+  } else if (effect === 'retro_1997') {
+    parts.push('sepia(0.32) contrast(1.18) saturate(0.88) brightness(0.94)');
+  } else if (effect === 'makeup_glam') {
+    parts.push('brightness(1.08) saturate(1.22) contrast(0.97)');
+  } else if (effect === 'bw_stars') {
+    parts.push('grayscale(1) contrast(1.14) brightness(0.96)');
+  } else if (effect === 'hidden_truth') {
+    parts.push('brightness(1.18) saturate(1.14) contrast(0.96)');
+  } else if (effect === 'beauty_woman') {
+    parts.push('brightness(1.12) contrast(0.94) saturate(1.12)');
+  } else if (effect === 'quotation_feel') {
+    parts.push('grayscale(1) contrast(1.08) brightness(0.96)');
+  } else if (effect === 'life_used') {
+    parts.push('grayscale(0.85) contrast(0.9) brightness(1.12) blur(0.35px)');
+  } else if (effect === 'smax_sketch') {
+    parts.push('grayscale(1) contrast(2.25) brightness(1.14)');
+  } else if (effect === 'search_effect') {
+    parts.push('brightness(0.55) contrast(1.1)');
+  } else if (effect === 'beauty_girl') {
+    parts.push('brightness(1.12) contrast(0.93) saturate(1.14)');
+  } else if (effect === 'bw_man') {
+    parts.push('grayscale(1) contrast(1.26) brightness(0.95)');
+  } else if (effect === 'girl_dress') {
+    parts.push('brightness(1.1) saturate(1.24) contrast(1.04)');
+  } else if (effect === 'quote_text') {
+    parts.push('grayscale(1) contrast(1.18) brightness(0.9)');
+  } else if (effect === 'grey_face') {
+    parts.push('grayscale(1) contrast(0.92) brightness(1.12) blur(0.45px)');
+  } else if (effect === 'face_zoom') {
+    parts.push('grayscale(1) contrast(1.12) brightness(0.98)');
+  } else if (effect === 'tiktok_logo') {
+    parts.push('contrast(1.06) saturate(1.12)');
+  } else if (effect === 'j_killer') {
+    parts.push('grayscale(1) contrast(1.28) brightness(0.88)');
+  } else if (effect === 'blue_tint') {
+    parts.push('saturate(1.18) contrast(1.06) brightness(1.03) hue-rotate(14deg)');
+  } else if (effect === 'moto_bike') {
+    parts.push('saturate(1.32) contrast(1.12) brightness(1.05)');
+  } else if (effect === 'godly') {
+    parts.push('brightness(1.14) saturate(1.18) contrast(0.95) sepia(0.14)');
+  } else if (effect === 'christmas') {
+    parts.push('brightness(1.08) saturate(1.36) contrast(1.06)');
+  }
 
   if (beauty || beautify) {
     const smooth = beautify?.smoothSkin ?? (beauty ? 65 : 0);
     const whiten = beautify?.whiten ?? (beauty ? 50 : 0);
     if (smooth > 0 || whiten > 0) {
-      const b = 1 + (whiten / 100) * 0.16;
-      const c = 1 - (smooth / 100) * 0.08;
-      const s = 1 + (smooth / 100) * 0.1;
-      parts.push(`brightness(${b.toFixed(2)}) contrast(${c.toFixed(2)}) saturate(${s.toFixed(2)})`);
+      const b = 1 + (whiten / 100) * 0.22 + (smooth / 100) * 0.08;
+      const c = 1 - (smooth / 100) * 0.14;
+      const s = 1 + (smooth / 100) * 0.14;
+      const blurPx = smooth > 30 ? ((smooth - 30) / 70) * 0.65 : 0;
+      parts.push(
+        `brightness(${b.toFixed(2)}) contrast(${c.toFixed(2)}) saturate(${s.toFixed(2)})${
+          blurPx > 0.05 ? ` blur(${blurPx.toFixed(2)}px)` : ''
+        }`
+      );
     }
   }
   return parts.join(' ').trim() || 'none';
@@ -641,6 +748,27 @@ export const SUPERSTAR_ARTIST_QUERIES = [
 ];
 
 const CORE_EFFECTS: CameraEffectDef[] = [
+  { id: 'beauty_girl', uid: 'ef_beauty_girl', category: 'Beauty', label: 'Beauty Girl', emoji: '👁️', accent: '#38BDF8', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/44.jpg' },
+  { id: 'bw_man', uid: 'ef_bw_man', category: 'Trending', label: 'Black & White Man', emoji: '🤵', accent: '#94A3B8', soundQuery: 'Highlights', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/32.jpg' },
+  { id: 'smax_sketch', uid: 'ef_sketch_man', category: 'Trending', label: 'Sketch Man', emoji: '✏️', accent: '#E5E7EB', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/45.jpg' },
+  { id: 'girl_dress', uid: 'ef_girl_dress', category: 'Trending', label: 'Girl in Dress', emoji: '👗', accent: '#F472B6', soundQuery: "God's Plan", filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/33.jpg' },
+  { id: 'quote_text', uid: 'ef_quote_text', category: 'Trending', label: 'Quote Text', emoji: '💬', accent: '#E2E8F0', soundQuery: 'ZEGO MILLY', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/22.jpg' },
+  { id: 'grey_face', uid: 'ef_grey_face', category: 'Beauty', label: 'Grey Face', emoji: '🌫️', accent: '#CBD5E1', soundQuery: 'Bless Alone', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/17.jpg' },
+  { id: 'face_zoom', uid: 'ef_face_zoom', category: 'Funny', label: 'Face Zoom', emoji: '🔍', accent: '#94A3B8', soundQuery: "Sorry I'm Diff.", filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/64.jpg' },
+  { id: 'tiktok_logo', uid: 'ef_tiktok_logo', category: 'Trending', label: 'TikTok Logo', emoji: '🎵', accent: '#25F4EE', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/55.jpg' },
+  { id: 'j_killer', uid: 'ef_j_killer', category: 'Trending', label: 'J Killer', emoji: '🎭', accent: '#2563EB', soundQuery: 'J killer - origin...', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/36.jpg' },
+  { id: 'modern_art', uid: 'ef_modern_art', category: 'Trending', label: 'Modern Art', emoji: '🖼️', accent: '#2563EB', soundQuery: 'Modern Art G...', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/44.jpg' },
+  { id: 'chrome_heart', uid: 'ef_chrome_heart', category: 'Trending', label: 'Chrome Heart', emoji: '🖤', accent: '#94A3B8', soundQuery: 'Chrome Heart...', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/22.jpg' },
+  { id: 'game_car', uid: 'ef_game_car', category: 'Games', label: 'Game Car', emoji: '🏎️', accent: '#EF4444', soundQuery: 'GAS GAS GAS', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/36.jpg' },
+  { id: 'sparkle', uid: 'ef_sparkle_face', category: 'Trending', label: 'Sparkle Face', emoji: '✨', accent: '#38BDF8', filterPreset: 'blue_sky', faceImg: 'https://randomuser.me/api/portraits/women/33.jpg' },
+  { id: 'cartoon_face', uid: 'ef_cartoon_face', category: 'Face', label: 'Cartoon / Big Head', emoji: '🎨', accent: '#25F4EE', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/68.jpg' },
+  { id: 'bw_stars', uid: 'ef_bw_stars', category: 'Trending', label: 'Black & White Stars', emoji: '✦', accent: '#E2E8F0', soundQuery: 'IBUCHIN (DRI...)', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/45.jpg' },
+  { id: 'hidden_truth', uid: 'ef_hidden_truth', category: 'Trending', label: 'Hidden Truth', emoji: '💙', accent: '#3B82F6', soundQuery: 'Hidden Truth', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/men/64.jpg' },
+  { id: 'beauty_woman', uid: 'ef_beauty_woman', category: 'Beauty', label: 'Beauty Woman', emoji: '💄', accent: '#F472B6', filterPreset: 'blue_sky', faceImg: 'https://randomuser.me/api/portraits/women/55.jpg' },
+  { id: 'retro_1997', uid: 'ef_retro_1997', category: 'New', label: 'Retro 1997', emoji: '📼', accent: '#FACC15', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/76.jpg' },
+  { id: 'quotation_feel', uid: 'ef_quotation_feel', category: 'Trending', label: 'Quotation Feel', emoji: '🎵', accent: '#94A3B8', soundQuery: 'quotation_feel...', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/17.jpg' },
+  { id: 'life_used', uid: 'ef_life_used', category: 'Trending', label: 'Life Used', emoji: '🌫️', accent: '#CBD5E1', soundQuery: 'Life Used', filterPreset: 'none', faceImg: 'https://randomuser.me/api/portraits/women/28.jpg' },
+  { id: 'makeup_glam', uid: 'ef_makeup_glam', category: 'Beauty', label: 'Makeup Glam', emoji: '💄', accent: '#EC4899', soundQuery: 'Forever Young', filterPreset: 'smooth', faceImg: 'https://randomuser.me/api/portraits/women/33.jpg' },
   { id: 'artist_diamond', uid: 'ef_star_diamond', category: 'Trending', label: 'Diamond Effect', emoji: '🦁', accent: '#FACE15', soundQuery: 'Diamond Platnumz', filterPreset: 'golden', faceImg: 'https://randomuser.me/api/portraits/men/45.jpg' },
   { id: 'artist_zuchu', uid: 'ef_star_zuchu', category: 'Trending', label: 'Zuchu Effect', emoji: '💖', accent: '#EC4899', soundQuery: 'Zuchu Sukari', filterPreset: 'pink', faceImg: 'https://randomuser.me/api/portraits/women/65.jpg' },
   { id: 'artist_nandi', uid: 'ef_star_nandi', category: 'Trending', label: 'Nandi Effect', emoji: '👑', accent: '#FACE15', soundQuery: 'Nandy Ninogeshe', filterPreset: 'golden', faceImg: 'https://randomuser.me/api/portraits/women/44.jpg' },
@@ -651,7 +779,7 @@ const CORE_EFFECTS: CameraEffectDef[] = [
   { id: 'rainbow', uid: 'ef_001', category: 'Trending', label: 'Uso wa Rangi', emoji: '🌈', accent: '#8B5CF6', soundQuery: 'Gut Genug', filterPreset: 'neon' },
   { id: 'laughing_lips', uid: 'ef_002', category: 'Trending', label: 'Mdomo Tabasamu', emoji: '😁', accent: '#F59E0B', soundQuery: 'TRY-DRILL', filterPreset: 'sunny' },
   { id: 'face_hearts', uid: 'ef_003', category: 'Trending', label: "Moyo Unaong'aa", emoji: '💖', accent: '#FE2C55', soundQuery: 'Penzi', filterPreset: 'pink' },
-  { id: 'game_car', uid: 'ef_004', category: 'Trending', label: 'Gari Turbo', emoji: '🏎️', accent: '#EF4444', soundQuery: 'TRY-DRILL', filterPreset: 'vivid' },
+  { id: 'game_car', uid: 'ef_004', category: 'Trending', label: 'Game Effect', emoji: '🏎️', accent: '#EF4444', soundQuery: 'SMAX', filterPreset: 'vivid' },
   { id: 'ai_portrait', uid: 'ef_005', category: 'Trending', label: 'AI Portrait', emoji: '🤖', accent: '#25F4EE', soundQuery: 'Gut Genug', filterPreset: 'cyber' },
   { id: 'mti', uid: 'ef_006', category: 'Trending', label: 'Mti wa Kijani', emoji: '🌳', accent: '#22C55E', soundQuery: 'Zaluvia', filterPreset: 'green' },
   { id: 'face_sunglasses', uid: 'ef_007', category: 'Trending', label: 'Miwani ya Jua', emoji: '🕶️', accent: '#18181B', soundQuery: 'Aminu', filterPreset: 'cinema' },
@@ -796,29 +924,467 @@ export function computeEffectTransform(effect?: VideoEffectId, isMirrored = fals
   } else if (effect === 'small_face') {
     parts.push('scale(0.9)');
   } else if (effect === 'big_eyes') {
-    parts.push('scale(1.06)');
+    parts.push('scale(1.12)');
+  } else if (effect === 'cartoon_face') {
+    parts.push('scale(1.16)');
+  } else if (effect === 'face_zoom') {
+    parts.push('scale(1.38)');
+  } else if (effect === 'funny_lips') {
+    parts.push('scaleX(1.14) scaleY(0.95)');
   }
   return parts.join(' ') || 'none';
 }
 
 export const EffectVisualOverlay: React.FC<{
   filter?: VideoFilterId;
+  filterStrength?: number;
   effect?: VideoEffectId;
   customEffect?: CustomEffectOverlay;
-}> = ({ filter, effect, customEffect }) => {
+  beauty?: boolean;
+  beautyStrength?: number;
+}> = ({ filter, filterStrength = 100, effect, customEffect, beauty, beautyStrength = 60 }) => {
   const fDef = getFilterDef(filter);
+  const strengthRatio = Math.max(0, Math.min(100, filterStrength)) / 100;
   const customGlow = customEffect?.glowColor && customEffect.glowColor !== 'none' ? customEffect.glowColor : undefined;
   return (
     <>
-      {/* Filter color tint overlay */}
-      {fDef?.tintColor && (
+      {/* Filter color tint overlay scaled by filterStrength */}
+      {fDef?.tintColor && strengthRatio > 0 && (
         <div
           className="absolute inset-0 pointer-events-none mix-blend-color"
           style={{
             backgroundColor: fDef.tintColor,
-            opacity: fDef.tintOpacity ?? 0.16,
+            opacity: (fDef.tintOpacity ?? 0.18) * strengthRatio,
           }}
         />
+      )}
+
+      {/* Beauty soft skin glow overlay */}
+      {beauty && beautyStrength > 0 && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 42%, rgba(255,245,240,0.22), rgba(255,228,230,0.08) 60%, transparent)',
+            opacity: Math.min(1, beautyStrength / 100),
+          }}
+        />
+      )}
+
+      {/* Modern Art: B&W + blue edge glow + dark */}
+      {effect === 'modern_art' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at 50% 45%, transparent 45%, rgba(15,23,42,0.7) 100%)',
+            boxShadow: 'inset 0 0 85px rgba(37,99,235,0.9), inset 0 0 24px rgba(59,130,246,0.95)',
+          }}
+        />
+      )}
+
+      {/* Chrome Heart: B&W + soft + silver chrome heart accents */}
+      {effect === 'chrome_heart' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.14), rgba(0,0,0,0.35))',
+              boxShadow: 'inset 0 0 65px rgba(226,232,240,0.55)',
+            }}
+          />
+          <div className="absolute inset-x-0 top-[22%] flex justify-center gap-24 text-3xl pointer-events-none drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]">
+            <span className="-rotate-12">🖤</span>
+            <span className="rotate-12">⛓️</span>
+          </div>
+        </>
+      )}
+
+      {/* Cartoon Face: bright smooth comic outline */}
+      {effect === 'cartoon_face' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none ring-4 ring-inset ring-[#25F4EE]/70"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)',
+              backgroundSize: '10px 10px',
+            }}
+          />
+          <div className="absolute inset-x-0 top-[35%] flex justify-center gap-8 text-5xl pointer-events-none drop-shadow-2xl">
+            <span>👁️</span>
+            <span>👁️</span>
+          </div>
+          <div className="absolute top-16 inset-x-0 flex justify-center pointer-events-none">
+            <span className="px-3 py-1 rounded-full bg-black/75 border border-[#25F4EE] text-[11px] font-extrabold text-[#25F4EE] tracking-wider">
+              🎨 CARTOON FACE
+            </span>
+          </div>
+        </>
+      )}
+
+      {/* Makeup Glam: rosy blush + bold lipstick + shimmer */}
+      {effect === 'makeup_glam' && (
+        <>
+          <div className="absolute inset-x-0 top-[46%] flex justify-center gap-24 pointer-events-none opacity-65">
+            <span className="w-12 h-7 rounded-full bg-rose-400 blur-md" />
+            <span className="w-12 h-7 rounded-full bg-rose-400 blur-md" />
+          </div>
+          <div className="absolute inset-x-0 top-[53%] flex justify-center pointer-events-none">
+            <span className="text-4xl drop-shadow-xl">💋</span>
+          </div>
+          <div className="absolute inset-x-0 top-[32%] flex justify-center gap-16 text-xl pointer-events-none">
+            <span>✨</span>
+            <span>✨</span>
+          </div>
+        </>
+      )}
+
+      {/* Retro 1997: "20.09.1997 SAT" yellow text at bottom + old TV */}
+      {effect === 'retro_1997' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none opacity-40"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(0deg, rgba(255,255,255,0.32) 0px, rgba(255,255,255,0.32) 1px, transparent 1px, transparent 4px)',
+            }}
+          />
+          <div className="absolute inset-0 pointer-events-none ring-[12px] ring-inset ring-black/65 shadow-[inset_0_0_90px_rgba(0,0,0,0.75)]" />
+          <div className="absolute bottom-[270px] left-5 pointer-events-none font-mono text-sm font-extrabold text-[#FACC15] tracking-widest drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] bg-black/45 px-2.5 py-0.5 rounded">
+            20.09.1997 SAT
+          </div>
+        </>
+      )}
+
+      {/* Black & White Stars: Grey + small white stars floating */}
+      {effect === 'bw_stars' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08), rgba(0,0,0,0.38))',
+            }}
+          />
+          <div className="absolute inset-x-6 top-20 flex justify-between text-white text-sm pointer-events-none drop-shadow-[0_0_8px_#fff] animate-pulse">
+            <span>✦</span>
+            <span className="translate-y-4 text-xs">★</span>
+            <span>✧</span>
+            <span className="translate-y-6 text-xs">✦</span>
+          </div>
+          <div className="absolute inset-x-10 top-[44%] flex justify-between text-white text-xs pointer-events-none drop-shadow-[0_0_8px_#fff] animate-bounce">
+            <span>★</span>
+            <span>✦</span>
+          </div>
+          <div className="absolute inset-x-8 bottom-[275px] flex justify-around text-white text-sm pointer-events-none drop-shadow-[0_0_8px_#fff] animate-pulse">
+            <span>✧</span>
+            <span className="text-xs">✦</span>
+            <span>★</span>
+          </div>
+        </>
+      )}
+
+      {/* Hidden Truth: Blue tint, bright, smooth face */}
+      {effect === 'hidden_truth' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 40%, rgba(147,197,253,0.18), rgba(37,99,235,0.34) 75%)',
+            boxShadow: 'inset 0 0 70px rgba(59,130,246,0.55)',
+          }}
+        />
+      )}
+
+      {/* Beauty Woman: Clear face, smooth skin, blue sky */}
+      {effect === 'beauty_woman' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(56,189,248,0.2) 0%, rgba(255,245,245,0.12) 48%, transparent 100%)',
+          }}
+        />
+      )}
+
+      {/* Quotation Feel: Grey + TikTok logo watermark */}
+      {effect === 'quotation_feel' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at 50% 45%, transparent 45%, rgba(0,0,0,0.35))',
+            }}
+          />
+          <div className="absolute top-24 left-4 pointer-events-none flex items-center gap-1.5 opacity-80 select-none">
+            <span className="relative inline-flex items-center justify-center w-6 h-6 rounded-md bg-black/55 text-white font-extrabold text-sm">
+              <span className="text-[#25F4EE] -translate-x-[1px]">♪</span>
+              <span className="absolute text-[#FE2C55] translate-x-[1px] mix-blend-screen">♪</span>
+            </span>
+            <span className="text-xs font-display font-extrabold tracking-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+              TikTok
+            </span>
+          </div>
+          <div className="absolute bottom-[275px] right-16 pointer-events-none flex items-center gap-1 opacity-75 select-none">
+            <span className="text-white text-sm font-extrabold drop-shadow">♪ TikTok</span>
+          </div>
+        </>
+      )}
+
+      {/* Life Used: Grey + soft, face clear */}
+      {effect === 'life_used' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at 50% 42%, rgba(255,255,255,0.12), rgba(24,24,27,0.32))',
+            boxShadow: 'inset 0 0 60px rgba(255,255,255,0.25)',
+          }}
+        />
+      )}
+
+      {/* SMAX: Grey + sketch / drawing effect */}
+      {effect === 'smax_sketch' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none opacity-30 mix-blend-overlay"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(135deg, rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 1px, transparent 1px, transparent 5px), repeating-linear-gradient(45deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 7px)',
+            }}
+          />
+          <div className="absolute inset-0 pointer-events-none ring-2 ring-inset ring-white/30 shadow-[inset_0_0_70px_rgba(0,0,0,0.55)]" />
+        </>
+      )}
+
+      {/* Beauty Girl: Smooth face, blue eyes */}
+      {effect === 'beauty_girl' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 42%, rgba(255,242,244,0.22), transparent 62%)',
+            }}
+          />
+          <div className="absolute inset-x-0 top-[37%] flex justify-center gap-12 pointer-events-none opacity-85">
+            <span className="w-5 h-5 rounded-full bg-sky-400/55 ring-2 ring-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.95)] blur-[0.5px]" />
+            <span className="w-5 h-5 rounded-full bg-sky-400/55 ring-2 ring-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.95)] blur-[0.5px]" />
+          </div>
+        </>
+      )}
+
+      {/* Black & White */}
+      {effect === 'bw_man' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at 50% 42%, transparent 45%, rgba(0,0,0,0.42))',
+          }}
+        />
+      )}
+
+      {/* Girl Walking + Gold Sparkles + Hearts */}
+      {effect === 'girl_dress' && (
+        <>
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_30%_25%,rgba(250,204,21,0.28),transparent_38%),radial-gradient(circle_at_75%_60%,rgba(254,44,85,0.22),transparent_44%)]" />
+          <div className="absolute inset-x-6 top-20 flex justify-around text-3xl text-[#FACC15] pointer-events-none drop-shadow-[0_0_14px_rgba(250,204,21,0.95)] animate-bounce">
+            <span>✨</span>
+            <span>💖</span>
+            <span>✨</span>
+            <span>❤️</span>
+          </div>
+          <div className="absolute inset-x-10 top-[42%] flex justify-between text-2xl text-[#FDE047] pointer-events-none drop-shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-pulse">
+            <span>✨</span>
+            <span>💕</span>
+          </div>
+          <div className="absolute inset-x-0 bottom-[210px] flex justify-center gap-3 items-center pointer-events-none">
+            <span className="text-2xl text-[#FACC15] drop-shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-pulse">✨</span>
+            <span className="text-2xl drop-shadow-xl animate-bounce">💖</span>
+            <span className="text-4xl drop-shadow-2xl">💃</span>
+            <span className="text-2xl drop-shadow-xl animate-bounce">❤️</span>
+            <span className="text-2xl text-[#FACC15] drop-shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-pulse">✨</span>
+          </div>
+        </>
+      )}
+
+      {/* Blue Tint */}
+      {effect === 'blue_tint' && (
+        <div
+          className="absolute inset-0 pointer-events-none mix-blend-color"
+          style={{
+            background: 'linear-gradient(180deg, rgba(59,130,246,0.48) 0%, rgba(14,165,233,0.42) 100%)',
+          }}
+        />
+      )}
+
+      {/* Moto Bike Game: Face on bike in forest ("DJ_KG_MIX") */}
+      {effect === 'moto_bike' && (
+        <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-between pt-20 pb-[215px]">
+          <div
+            className="absolute inset-0 -z-10"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(20,83,45,0.42) 0%, transparent 45%, rgba(22,101,52,0.52) 100%)',
+              boxShadow: 'inset 0 0 70px rgba(21,128,61,0.55)',
+            }}
+          />
+          <div className="px-4 py-1.5 rounded-2xl bg-black/80 backdrop-blur-md border border-[#25F4EE]/75 text-center shadow-2xl">
+            <p className="text-xs font-extrabold text-[#FACE15] uppercase tracking-wider">
+              🏍️ FOREST MOTO RUN
+            </p>
+            <p className="text-[10px] font-bold text-[#25F4EE] tracking-widest">
+              TILT HEAD TO STEER
+            </p>
+          </div>
+          <div className="w-full px-5 flex justify-between items-end text-4xl drop-shadow-2xl">
+            <span>🌲</span>
+            <div className="flex flex-col items-center -space-y-2 animate-bounce">
+              <span className="text-3xl">🪖</span>
+              <span className="text-5xl">🏍️</span>
+            </div>
+            <span>🌳</span>
+          </div>
+        </div>
+      )}
+
+      {/* Godly: Girl in fur + warm angelic halo */}
+      {effect === 'godly' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 35%, rgba(254,243,199,0.28), rgba(251,191,36,0.12) 55%, rgba(0,0,0,0.28))',
+              boxShadow: 'inset 0 0 75px rgba(254,240,138,0.6)',
+            }}
+          />
+          <div className="absolute inset-x-0 top-[20%] flex justify-center pointer-events-none">
+            <span className="w-28 h-6 rounded-full border-2 border-amber-200/90 shadow-[0_0_24px_rgba(253,224,71,0.95)]" />
+          </div>
+          <div className="absolute inset-x-8 bottom-[210px] flex justify-center gap-3 items-center pointer-events-none">
+            <span className="text-2xl drop-shadow-xl animate-pulse">🪽</span>
+            <span className="text-3xl drop-shadow-xl">🧥</span>
+            <span className="text-2xl drop-shadow-xl animate-pulse">🪽</span>
+          </div>
+        </>
+      )}
+
+      {/* Christmas: Santa hat + snow + tree + holiday glow */}
+      {effect === 'christmas' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(220,38,38,0.18) 0%, transparent 45%, rgba(22,163,74,0.22) 100%)',
+              boxShadow: 'inset 0 0 60px rgba(220,38,38,0.45)',
+            }}
+          />
+          <div className="absolute inset-x-0 top-[14%] flex justify-center pointer-events-none">
+            <span className="text-6xl drop-shadow-2xl select-none -rotate-6">🎅</span>
+          </div>
+          <div className="absolute inset-x-6 top-20 flex justify-around text-2xl text-white pointer-events-none drop-shadow animate-bounce">
+            <span>❄️</span>
+            <span>✨</span>
+            <span>❄️</span>
+          </div>
+          <div className="absolute inset-x-6 bottom-[210px] flex justify-between items-center text-3xl pointer-events-none drop-shadow-xl">
+            <span>🎄</span>
+            <span>🎁</span>
+            <span>🎄</span>
+          </div>
+        </>
+      )}
+
+      {/* Quote Text: Black & white + inspirational quote text */}
+      {effect === 'quote_text' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at 50% 45%, rgba(0,0,0,0.18), rgba(0,0,0,0.55))',
+            }}
+          />
+          <div className="absolute inset-x-6 bottom-[275px] flex justify-center pointer-events-none">
+            <p className="px-4 py-2 rounded-xl bg-black/55 backdrop-blur-sm text-white text-center font-display font-bold text-sm leading-snug drop-shadow-lg">
+              It&apos;s Will be one day to make your mom and your dad proud of you
+            </p>
+          </div>
+        </>
+      )}
+
+      {/* Grey Face: Grey + smooth */}
+      {effect === 'grey_face' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at 50% 42%, rgba(255,255,255,0.14), rgba(24,24,27,0.34))',
+            boxShadow: 'inset 0 0 65px rgba(255,255,255,0.28)',
+          }}
+        />
+      )}
+
+      {/* Face Zoom: Face zoomed, grey */}
+      {effect === 'face_zoom' && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at 50% 45%, transparent 50%, rgba(0,0,0,0.45))',
+          }}
+        />
+      )}
+
+      {/* TikTok Logo: TikTok logo effect */}
+      {effect === 'tiktok_logo' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none ring-4 ring-inset ring-[#25F4EE]/55 shadow-[inset_0_0_50px_rgba(254,44,85,0.35)]"
+          />
+          <div className="absolute top-24 inset-x-0 flex justify-center pointer-events-none">
+            <div className="px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 flex items-center gap-2 shadow-xl">
+              <span className="relative inline-flex items-center justify-center w-6 h-6 rounded-md bg-black text-white font-extrabold text-base">
+                <span className="text-[#25F4EE] -translate-x-[1px]">♪</span>
+                <span className="absolute text-[#FE2C55] translate-x-[1px] mix-blend-screen">♪</span>
+              </span>
+              <span className="text-xs font-display font-extrabold tracking-wide text-white">
+                TikTok
+              </span>
+            </div>
+          </div>
+          <div className="absolute bottom-[275px] right-16 pointer-events-none opacity-85">
+            <span className="text-sm font-display font-extrabold text-white drop-shadow">
+              ♪ TikTok
+            </span>
+          </div>
+        </>
+      )}
+
+      {/* J Killer: Grey + blue mask */}
+      {effect === 'j_killer' && (
+        <>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at 50% 45%, transparent 45%, rgba(15,23,42,0.65))',
+              boxShadow: 'inset 0 0 80px rgba(37,99,235,0.85), inset 0 0 22px rgba(56,189,248,0.9)',
+            }}
+          />
+          <div className="absolute inset-x-0 top-[35%] flex justify-center pointer-events-none">
+            <div className="w-36 h-16 rounded-2xl bg-gradient-to-r from-blue-600/80 via-sky-400/75 to-blue-700/80 border-2 border-sky-300 shadow-[0_0_28px_rgba(56,189,248,0.95)] flex items-center justify-around px-4 backdrop-blur-xs">
+              <span className="w-6 h-3 rounded-full bg-white/95 shadow-[0_0_12px_#fff]" />
+              <span className="w-6 h-3 rounded-full bg-white/95 shadow-[0_0_12px_#fff]" />
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Search Effect: Magnifying glass icon + dark */}
+      {effect === 'search_effect' && (
+        <div className="absolute inset-0 pointer-events-none bg-black/45 flex items-center justify-center">
+          <div className="px-4 py-2.5 rounded-2xl bg-black/75 border border-white/25 flex items-center gap-2 text-white shadow-2xl">
+            <span className="text-lg">🔍</span>
+            <span className="text-xs font-bold tracking-wide">Search Effects</span>
+          </div>
+        </div>
       )}
 
       {/* Visual Effect Overlays */}
@@ -842,14 +1408,21 @@ export const EffectVisualOverlay: React.FC<{
       )}
       {effect === 'sparkle' && (
         <>
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.34),transparent_34%),radial-gradient(circle_at_75%_65%,rgba(250,204,21,0.28),transparent_40%)]" />
-          <div className="absolute inset-x-0 top-16 flex justify-center gap-6 text-3xl pointer-events-none drop-shadow-xl animate-pulse">
-            <span>⭐</span>
+          <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(56,189,248,0.22)_0%,transparent_45%),radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.42),transparent_34%),radial-gradient(circle_at_75%_65%,rgba(255,255,255,0.34),transparent_40%)]" />
+          <div className="absolute inset-x-0 top-14 flex justify-around text-3xl pointer-events-none drop-shadow-[0_0_10px_#fff] animate-bounce">
             <span>✨</span>
-            <span>🌟</span>
+            <span>✦</span>
+            <span>✨</span>
+            <span>✧</span>
           </div>
-          <div className="absolute bottom-64 left-8 text-3xl pointer-events-none drop-shadow-xl animate-bounce">
-            ✨
+          <div className="absolute inset-x-6 top-[36%] flex justify-between text-3xl pointer-events-none drop-shadow-[0_0_10px_#fff] animate-pulse">
+            <span>✨</span>
+            <span>✨</span>
+          </div>
+          <div className="absolute inset-x-10 bottom-[270px] flex justify-around text-2xl pointer-events-none drop-shadow-[0_0_10px_#fff] animate-bounce">
+            <span>✧</span>
+            <span>✨</span>
+            <span>✦</span>
           </div>
         </>
       )}
@@ -1019,15 +1592,21 @@ export const EffectVisualOverlay: React.FC<{
         </>
       )}
       {effect === 'game_car' && (
-        <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-between pt-20 pb-64">
-          <div className="px-4 py-2 rounded-2xl bg-black/80 backdrop-blur-md border border-red-500/70 text-center shadow-2xl">
+        <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-between pt-20 pb-72">
+          <div className="px-4 py-2 rounded-2xl bg-black/85 backdrop-blur-md border border-[#FE2C55]/85 text-center shadow-2xl space-y-0.5">
             <p className="text-xs font-extrabold text-[#FACE15] uppercase tracking-wider">
-              🏁 MCHEZO WA GARI · LAP 1 · 180 KM/H
+              Tilt your head to pick
+            </p>
+            <p className="text-[11px] font-extrabold text-[#25F4EE] tracking-widest">
+              LEAN TO STEER
             </p>
           </div>
-          <div className="w-full px-8 flex justify-between items-center text-4xl drop-shadow-2xl">
+          <div className="w-full px-6 flex justify-between items-end text-4xl drop-shadow-2xl">
             <span>🚧</span>
-            <span className="text-5xl animate-bounce">🏎️</span>
+            <div className="flex flex-col items-center -space-y-2 animate-bounce">
+              <span className="text-3xl">🧑‍✈️</span>
+              <span className="text-5xl">🏎️</span>
+            </div>
             <span>🏆</span>
           </div>
         </div>

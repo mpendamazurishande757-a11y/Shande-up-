@@ -55,7 +55,8 @@ export type VideoFilterId =
   | 'black_white'
   | 'beauty_face'
   | 'forever_young'
-  | 'aminu_dantori';
+  | 'aminu_dantori'
+  | 'dark_filter';
 
 export type VideoEffectId =
   | 'none'
@@ -103,7 +104,31 @@ export type VideoEffectId =
   | 'artist_taylor'
   | 'artist_chris_brown'
   | 'artist_harmonize'
-  | 'artist_rayvanny';
+  | 'artist_rayvanny'
+  | 'modern_art'
+  | 'chrome_heart'
+  | 'cartoon_face'
+  | 'retro_1997'
+  | 'makeup_glam'
+  | 'bw_stars'
+  | 'hidden_truth'
+  | 'beauty_woman'
+  | 'quotation_feel'
+  | 'life_used'
+  | 'smax_sketch'
+  | 'search_effect'
+  | 'beauty_girl'
+  | 'bw_man'
+  | 'girl_dress'
+  | 'quote_text'
+  | 'grey_face'
+  | 'face_zoom'
+  | 'tiktok_logo'
+  | 'j_killer'
+  | 'blue_tint'
+  | 'moto_bike'
+  | 'godly'
+  | 'christmas';
 
 export type CustomEffectPlacement = 'crown' | 'eyes' | 'cheeks' | 'lips' | 'frame' | 'floating';
 
@@ -291,6 +316,7 @@ export interface VideoItem {
   isLive?: boolean;
   liveViewers?: number;
   filter?: VideoFilterId;
+  filterStrength?: number;
   effect?: VideoEffectId;
   customEffect?: CustomEffectOverlay;
   beauty?: boolean;

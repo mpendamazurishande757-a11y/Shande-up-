@@ -12,7 +12,6 @@ import {
   Radio,
   Repeat2,
   Send,
-  Share2,
   X,
 } from 'lucide-react';
 import { LanguageCode, SoundTrack, VideoItem } from '../types';
@@ -252,19 +251,6 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           </span>
         </button>
 
-        {/* Share */}
-        <button
-          type="button"
-          onClick={() => onOpenShare(video)}
-          aria-label="Share video"
-          className="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center group"
-        >
-          <Share2 className="w-8 h-8 text-white drop-shadow-md group-active:scale-110 transition-transform" />
-          <span className="text-white text-xs font-semibold tabular-nums drop-shadow">
-            {formatCount(video.shares)}
-          </span>
-        </button>
-
         {/* Save / Bookmark */}
         <button
           type="button"
@@ -279,6 +265,26 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           />
           <span className="text-white text-xs font-semibold tabular-nums drop-shadow">
             {formatCount(video.saves)}
+          </span>
+        </button>
+
+        {/* Share */}
+        <button
+          type="button"
+          onClick={() => onOpenShare(video)}
+          aria-label="Share video"
+          className="flex flex-col items-center gap-1 min-w-[44px] min-h-[44px] justify-center group"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            className="w-8 h-8 text-white drop-shadow-md group-active:scale-110 transition-transform"
+          >
+            <path d="M13.5 3.5a.75.75 0 0 1 1.27-.54l7.5 7.25a.75.75 0 0 1 0 1.08l-7.5 7.25A.75.75 0 0 1 13.5 18v-3.7c-4.78.18-7.95 1.85-10.17 5.34a.75.75 0 0 1-1.37-.48C2.46 12.1 6.72 7.52 13.5 7.12V3.5Z" />
+          </svg>
+          <span className="text-white text-xs font-semibold tabular-nums drop-shadow">
+            {formatCount(video.shares)}
           </span>
         </button>
 
@@ -321,7 +327,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             onClick={() => onOpenCreator(video.creatorId)}
             className="font-display font-bold text-[15px] tracking-tight hover:underline text-left drop-shadow"
           >
-            @{video.creatorUsername}
+            {video.creatorUsername.includes(' ') ? video.creatorUsername : `@${video.creatorUsername}`}
           </button>
           {showVipCrown && (
             <span className="px-1.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold">

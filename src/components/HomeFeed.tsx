@@ -36,7 +36,6 @@ interface HomeFeedProps {
 
 const TABS: { id: FeedTab; labelKey: string }[] = [
   { id: 'LIVE', labelKey: 'live' },
-  { id: 'STEM', labelKey: 'stem' },
   { id: 'Community', labelKey: 'community' },
   { id: 'Following', labelKey: 'following' },
   { id: 'For You', labelKey: 'forYou' },

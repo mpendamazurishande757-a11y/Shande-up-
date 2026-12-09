@@ -9,25 +9,21 @@ import {
   ChevronUp,
   Clock,
   Crop,
-  Crown,
   Flame,
   Folder,
-  Gauge,
   Globe,
+  Grid3X3,
   ImagePlus,
   Lock,
   MapPin,
   Maximize2,
   Mic,
   MicOff,
-  Minus,
   Music2,
-  Pause,
   Play,
   Plus,
   Radio,
   RefreshCw,
-  RotateCcw,
   Save,
   Scissors,
   Search,
@@ -35,19 +31,14 @@ import {
   SlidersHorizontal,
   Smile,
   Sparkles,
-  SplitSquareHorizontal,
   Square,
-  SquareDashedBottom,
+  Star,
   Trash2,
   Type,
   Users,
   Video,
-  Volume2,
-  VolumeX,
   Wand2,
   X,
-  Zap,
-  ZapOff,
 } from 'lucide-react';
 import {
   AppSettings,
@@ -71,6 +62,7 @@ import {
   EffectVisualOverlay,
   FILTER_CATEGORIES,
   FilterCategory,
+  QUICK_CAMERA_FILTERS,
   SUPERSTAR_ARTIST_QUERIES,
   computeCombinedVideoFilterCss,
   computeEffectTransform,
@@ -111,6 +103,159 @@ const TEXT_BG_GRADIENTS: [string, string, string][] = [
 ];
 
 const QUICK_HASHTAGS = ['shandeup', 'fyp', 'dance', 'STEM', 'music', 'viral', 'Community'];
+
+interface CarouselEffectItem {
+  key: string;
+  effectId: VideoEffectId;
+  filterPreset: VideoFilterId;
+  label: string;
+  emoji: string;
+  faceImg: string;
+  soundTitle: string | null;
+  bpm: number;
+  baseFreq: number;
+  softSkin?: number;
+  isSearch?: boolean;
+}
+
+const CAROUSEL_EFFECTS: CarouselEffectItem[] = [
+  {
+    key: 'no_effect',
+    effectId: 'none',
+    filterPreset: 'natural',
+    label: 'No Effect',
+    emoji: '✨',
+    faceImg: 'https://randomuser.me/api/portraits/women/65.jpg',
+    soundTitle: null,
+    bpm: 120,
+    baseFreq: 220,
+  },
+  {
+    key: 'beauty_godly',
+    effectId: 'beauty_girl',
+    filterPreset: 'none',
+    label: 'Beauty',
+    emoji: '✨',
+    faceImg: 'https://randomuser.me/api/portraits/women/44.jpg',
+    soundTitle: 'Godly',
+    bpm: 112,
+    baseFreq: 247,
+    softSkin: 88,
+  },
+  {
+    key: 'moto_bike',
+    effectId: 'moto_bike',
+    filterPreset: 'none',
+    label: 'Moto Bike Game',
+    emoji: '🏍️',
+    faceImg: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=150&auto=format&fit=crop&q=80',
+    soundTitle: 'DJ_KG_MIX',
+    bpm: 136,
+    baseFreq: 260,
+  },
+  {
+    key: 'girl_walking',
+    effectId: 'girl_dress',
+    filterPreset: 'none',
+    label: 'Girl Walking',
+    emoji: '💖',
+    faceImg: 'https://randomuser.me/api/portraits/women/33.jpg',
+    soundTitle: "God's Plan",
+    bpm: 134,
+    baseFreq: 262,
+  },
+  {
+    key: 'zego_milly',
+    effectId: 'quote_text',
+    filterPreset: 'none',
+    label: 'ZEGO MILLY',
+    emoji: '💬',
+    faceImg: 'https://randomuser.me/api/portraits/women/22.jpg',
+    soundTitle: 'ZEGO MILLY',
+    bpm: 140,
+    baseFreq: 247,
+  },
+  {
+    key: 'grey_face',
+    effectId: 'grey_face',
+    filterPreset: 'none',
+    label: 'Grey Face',
+    emoji: '🌫️',
+    faceImg: 'https://randomuser.me/api/portraits/women/17.jpg',
+    soundTitle: 'Bless Alone',
+    bpm: 120,
+    baseFreq: 233,
+    softSkin: 80,
+  },
+  {
+    key: 'j_killer',
+    effectId: 'j_killer',
+    filterPreset: 'none',
+    label: 'J killer',
+    emoji: '🎭',
+    faceImg: 'https://randomuser.me/api/portraits/men/36.jpg',
+    soundTitle: 'J killer',
+    bpm: 146,
+    baseFreq: 175,
+  },
+  {
+    key: 'black_white',
+    effectId: 'bw_man',
+    filterPreset: 'none',
+    label: 'Black & White',
+    emoji: '🖤',
+    faceImg: 'https://randomuser.me/api/portraits/men/32.jpg',
+    soundTitle: 'Highlights',
+    bpm: 128,
+    baseFreq: 196,
+  },
+  {
+    key: 'sketch',
+    effectId: 'smax_sketch',
+    filterPreset: 'none',
+    label: 'Sketch',
+    emoji: '✏️',
+    faceImg: 'https://randomuser.me/api/portraits/men/45.jpg',
+    soundTitle: null,
+    bpm: 118,
+    baseFreq: 185,
+  },
+  {
+    key: 'blue_tint',
+    effectId: 'blue_tint',
+    filterPreset: 'none',
+    label: 'Blue Tint',
+    emoji: '💙',
+    faceImg: 'https://randomuser.me/api/portraits/women/29.jpg',
+    soundTitle: null,
+    bpm: 120,
+    baseFreq: 240,
+  },
+  {
+    key: 'christmas',
+    effectId: 'christmas',
+    filterPreset: 'none',
+    label: 'Christmas',
+    emoji: '🎄',
+    faceImg: 'https://randomuser.me/api/portraits/women/55.jpg',
+    soundTitle: null,
+    bpm: 124,
+    baseFreq: 277,
+  },
+  {
+    key: 'cartoon_face',
+    effectId: 'cartoon_face',
+    filterPreset: 'none',
+    label: 'Cartoon Face',
+    emoji: '🎨',
+    faceImg: 'https://randomuser.me/api/portraits/men/64.jpg',
+    soundTitle: null,
+    bpm: 130,
+    baseFreq: 294,
+  },
+];
+
+const CAROUSEL_ITEM_STEP = 72;
 
 type TemplateCategory = 'For You' | 'Viral Song' | 'Trendy' | 'AI' | 'Monthly';
 
@@ -258,7 +403,8 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   onPublish,
   onUpdateUser,
 }) => {
-  const [step, setStep] = useState<'camera' | 'edit' | 'post'>('camera');
+  const [step, setStep] = useState<'camera' | 'gallery' | 'edit' | 'post'>('camera');
+  const [selectedGalleryIdx, setSelectedGalleryIdx] = useState<number>(0);
 
   // Camera & Recording refs
   const videoPreviewRef = useRef<HTMLVideoElement | null>(null);
@@ -268,9 +414,18 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const recordedChunksRef = useRef<Blob[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const effectsCarouselRef = useRef<HTMLDivElement | null>(null);
-  const swipeTouchStartXRef = useRef<number | null>(null);
+  const activeCarouselIdxRef = useRef<number>(0);
+  const carouselRafRef = useRef<number | null>(null);
+  const pointerDragRef = useRef<{ active: boolean; startX: number; scrollLeft: number; moved: boolean }>({
+    active: false,
+    startX: 0,
+    scrollLeft: 0,
+    moved: false,
+  });
 
   const [cameraReady, setCameraReady] = useState(false);
+  const [cameraWarmup, setCameraWarmup] = useState(true);
+  const [faceDetected, setFaceDetected] = useState(false);
   const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
   const [isRecording, setIsRecording] = useState(false);
   const [recordSeconds, setRecordSeconds] = useState(0);
@@ -283,8 +438,10 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const [timerSec, setTimerSec] = useState<0 | 3 | 10>(0);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [ratio, setRatio] = useState<CameraRatio>('full');
+  const [showGrid, setShowGrid] = useState(false);
   const [micMuted, setMicMuted] = useState(true); // Mic with red OFF by default matching screenshot
   const [expandedTools, setExpandedTools] = useState(false);
+  const [showBeautySlider, setShowBeautySlider] = useState(false);
 
   // Expanded Right Tools (Speed, Beautify, Filters, Effects, Text)
   const [speed, setSpeed] = useState<number>(1);
@@ -297,16 +454,16 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     bigEyes: 15,
   });
   const [filter, setFilter] = useState<VideoFilterId>('natural');
+  const [filterStrength, setFilterStrength] = useState<number>(100);
   const [effect, setEffect] = useState<VideoEffectId>('none');
+  const [activeCarouselIdx, setActiveCarouselIdx] = useState<number>(0);
   const [activeCustomEffect, setActiveCustomEffect] = useState<CustomEffectOverlay | null>(null);
   const [customEffects, setCustomEffects] = useState<CustomEffectOverlay[]>(() => loadSavedCustomEffects());
   const [showEffectHouseModal, setShowEffectHouseModal] = useState(false);
   const effectsGridRef = useRef<HTMLDivElement | null>(null);
   const artistTrackCacheRef = useRef<Record<string, SoundTrack>>({});
   const [mwanga, setMwanga] = useState<number>(1);
-  const [activeCat, setActiveCat] = useState<string>('Filter Estetik');
-  const [tiktokUploadModalOpen, setTiktokUploadModalOpen] = useState(false);
-  const [activeCircleKey, setActiveCircleKey] = useState<string | null>('kawaida');
+  const [activeCircleKey, setActiveCircleKey] = useState<string | null>('no_effect');
   const [activeEffectUid, setActiveEffectUid] = useState<string | null>(null);
   const [bookmarkedEffects, setBookmarkedEffects] = useState<string[]>(() => {
     try {
@@ -318,6 +475,10 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   });
   const [showSavedEffectsOnly, setShowSavedEffectsOnly] = useState(false);
   const [effectsVisibleCount, setEffectsVisibleCount] = useState(40);
+  const [showPostPreviewModal, setShowPostPreviewModal] = useState(false);
+  const [showEditCoverModal, setShowEditCoverModal] = useState(false);
+  const [showPostMoreOptions, setShowPostMoreOptions] = useState(false);
+  const [showVisibilityPicker, setShowVisibilityPicker] = useState(false);
 
   // Sync shared custom effects created on the server so Trending updates immediately
   useEffect(() => {
@@ -409,12 +570,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const [textBgIndex, setTextBgIndex] = useState(0);
 
   // Modals & Camera Audio
-  const [selectedSound, setSelectedSound] = useState<SoundTrack | null>(
-    initialSound ||
-      sounds.find((s) => s.title.toLowerCase().includes('gut genug')) ||
-      sounds[0] ||
-      null
-  );
+  const [selectedSound, setSelectedSound] = useState<SoundTrack | null>(initialSound || null);
   const [showSoundModal, setShowSoundModal] = useState(false);
   const [cameraSoundMuted, setCameraSoundMuted] = useState(false);
 
@@ -461,6 +617,43 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const [posting, setPosting] = useState(false);
 
   const maxDuration = mode === '10m' ? 600 : mode === '60s' ? 60 : 15;
+
+  // 1-second black startup screen when camera opens, then reveal camera preview
+  useEffect(() => {
+    setCameraWarmup(true);
+    const id = window.setTimeout(() => setCameraWarmup(false), 950);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  // Detect face in hardware camera stream if FaceDetector is supported
+  useEffect(() => {
+    if (!cameraReady || step !== 'camera') {
+      setFaceDetected(false);
+      return;
+    }
+    const WinFaceDetector = (window as unknown as {
+      FaceDetector?: new () => { detect: (el: HTMLVideoElement) => Promise<unknown[]> };
+    }).FaceDetector;
+    if (!WinFaceDetector) {
+      setFaceDetected(false);
+      return;
+    }
+    let active = true;
+    const detector = new WinFaceDetector();
+    const interval = window.setInterval(async () => {
+      if (!active || !videoPreviewRef.current || videoPreviewRef.current.readyState < 2) return;
+      try {
+        const faces = await detector.detect(videoPreviewRef.current);
+        if (active) setFaceDetected(Array.isArray(faces) && faces.length > 0);
+      } catch {
+        if (active) setFaceDetected(false);
+      }
+    }, 900);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, [cameraReady, step]);
 
   // Start front mirror camera stream reliably (with safe fallback constraints)
   useEffect(() => {
@@ -661,26 +854,12 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     ]);
   };
 
-  const handleResetCamera = () => {
-    if (isRecording) stopRecording();
-    soundEngine.stop();
-    setFilter('none');
-    setEffect('none');
-    setActiveCustomEffect(null);
-    setActiveEffectUid(null);
-    setActiveCircleKey(null);
-    setBeauty(false);
-    setSpeed(1);
-    setOverlayText('');
-    setStickers([]);
-    setRecordSeconds(0);
-    setRecordedBlob(null);
-    setCapturedPhotoUrl(null);
-    if (recordedPreviewUrl) {
-      URL.revokeObjectURL(recordedPreviewUrl);
-      setRecordedPreviewUrl(null);
+  // Center carousel on Normal (index 1) when camera view mounts
+  useEffect(() => {
+    if (step === 'camera' && effectsCarouselRef.current) {
+      effectsCarouselRef.current.scrollLeft = activeCarouselIdxRef.current * CAROUSEL_ITEM_STEP;
     }
-  };
+  }, [step]);
 
   const ongezaMwanga = () => {
     setMwanga((m) => {
@@ -689,6 +868,104 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       setTimeout(() => setDraftSavedToast(null), 2000);
       return next;
     });
+  };
+
+  const toggleFlashLight = () => {
+    setFlashOn((prev) => {
+      const next = !prev;
+      const track = streamRef.current?.getVideoTracks()?.[0];
+      if (track && typeof track.applyConstraints === 'function') {
+        track
+          .applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] })
+          .catch(() => {});
+      }
+      return next;
+    });
+  };
+
+  const applyCarouselEffect = (item: CarouselEffectItem) => {
+    soundEngine.unlock();
+    // Apply THAT filter/effect ONLY (do not mix previous effects)
+    setEffect(item.effectId);
+    setFilter(item.filterPreset);
+    setFilterStrength(100);
+    setActiveCustomEffect(null);
+    setActiveEffectUid(null);
+    setActiveCircleKey(item.key);
+    if (item.softSkin !== undefined) {
+      setBeauty(true);
+      setBeautify((prev) => ({ ...prev, smoothSkin: item.softSkin! }));
+    } else if (item.key !== 'no_effect') {
+      setBeauty(false);
+    }
+
+    if (item.soundTitle) {
+      const cleanName = item.soundTitle.replace(/\.\.\.$/, '').toLowerCase();
+      const matched =
+        sounds.find(
+          (s) =>
+            s.title.toLowerCase().includes(cleanName) ||
+            s.artist.toLowerCase().includes(cleanName)
+        ) || null;
+
+      const songSlug = item.soundTitle.replace(/[^a-z0-9]/gi, '').toLowerCase();
+      const trackToPlay: SoundTrack = {
+        id: `ef_snd_${item.key}_${songSlug}`,
+        title: item.soundTitle,
+        artist: matched?.artist || 'Original Effect Sound',
+        durationSec: matched?.durationSec || 30,
+        bpm: matched?.bpm || item.bpm,
+        baseFreq: matched?.baseFreq || item.baseFreq,
+        accentColor: '#25F4EE',
+        coverUrl: item.faceImg,
+        category: 'trending',
+        usageCount: matched?.usageCount || 15000,
+      };
+      setSelectedSound(trackToPlay);
+      setCameraSoundMuted(false);
+      // Play built-in singing melody instantaneously so fast swipes never lag or overlap
+      soundEngine.playTrack(
+        trackToPlay.id,
+        trackToPlay.bpm,
+        trackToPlay.baseFreq,
+        undefined,
+        {
+          volume: soundVolume / 100,
+          startOffsetSec: soundTrimStartSec,
+          effect: voiceEffectsEnabled ? soundEffect : 'none',
+        }
+      );
+    } else {
+      // No Effect stops music immediately and resets pill to "Add sound"
+      setSelectedSound(null);
+      soundEngine.stop();
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = effectsCarouselRef.current;
+    if (!el) return;
+    soundEngine.unlock();
+    const rawIdx = Math.round(el.scrollLeft / CAROUSEL_ITEM_STEP);
+    const clamped = Math.max(0, Math.min(CAROUSEL_EFFECTS.length - 1, rawIdx));
+    if (clamped !== activeCarouselIdxRef.current) {
+      activeCarouselIdxRef.current = clamped;
+      setActiveCarouselIdx(clamped);
+      applyCarouselEffect(CAROUSEL_EFFECTS[clamped]);
+    }
+  };
+
+  const scrollCarouselToIndex = (idx: number, smooth = true) => {
+    const clamped = Math.max(0, Math.min(CAROUSEL_EFFECTS.length - 1, idx));
+    activeCarouselIdxRef.current = clamped;
+    setActiveCarouselIdx(clamped);
+    applyCarouselEffect(CAROUSEL_EFFECTS[clamped]);
+    if (effectsCarouselRef.current) {
+      effectsCarouselRef.current.scrollTo({
+        left: clamped * CAROUSEL_ITEM_STEP,
+        behavior: smooth ? 'smooth' : 'auto',
+      });
+    }
   };
 
   const badilishaKamera = () => {
@@ -774,22 +1051,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     }
   };
 
-  const handlePostTikTok = () => {
-    if (recordedBlob) {
-      const url = URL.createObjectURL(recordedBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'SHANDE-UP-video.mp4';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } else if (capturedPhotoUrl) {
-      const a = document.createElement('a');
-      a.href = capturedPhotoUrl;
-      a.download = 'SHANDE-UP-sura.png';
-      a.click();
-    }
-    setTiktokUploadModalOpen(true);
-  };
+
 
   const capturePhotoFrame = () => {
     // Capture from live camera or virtual canvas
@@ -829,54 +1091,10 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
 
       const dataUrl = temp.toDataURL('image/png');
       setCapturedPhotoUrl(dataUrl);
+      setRecordedBlob(null);
+      setRecordedPreviewUrl(null);
       setRecordSeconds(8);
-
-      // Instant download matching piga() in HTML mockup
-      const link = document.createElement('a');
-      link.download = 'SHANDE-UP.png';
-      link.href = dataUrl;
-      link.click();
-
-      // Update user avatar & auto-publish photo to profile matching prompt!
-      onUpdateUser?.({ avatar: dataUrl });
-
-      const newPhotoItem: VideoItem = {
-        id: `photo_${Date.now()}`,
-        creatorId: user.id,
-        creatorName: user.displayName,
-        creatorUsername: user.username,
-        creatorAvatar: dataUrl,
-        creatorFollowers: user.followerCount,
-        isFollowingCreator: false,
-        caption: `Picha Yangu ✨ #SHANDEUP #Mbeya #Tanzania`,
-        hashtags: ['SHANDEUP', 'sura', 'picha', 'Tanzania'],
-        soundId: selectedSound?.id || 'snd_1',
-        soundTitle: selectedSound ? `${selectedSound.title} - ${selectedSound.artist}` : 'Original Sound - SHANDE UP',
-        category: 'For You',
-        posterUrl: dataUrl,
-        sceneTheme: 'custom',
-        accentGradient: ['#18181b', '#be123c', '#FE2C55'],
-        likes: 1,
-        isLiked: true,
-        comments: [],
-        shares: 0,
-        saves: 1,
-        isSaved: true,
-        isReposted: false,
-        isOfflineAvailable: true,
-        views: 1,
-        isPrivate: false,
-        isUserPost: true,
-        creatorIsVip: Boolean(user.isVip),
-        filter,
-        durationSec: 10,
-        createdAt: 'Just now',
-      };
-
-      setDraftSavedToast('CHAP! 📸 Picha Imepigwa! Nenda Me kuiona! Sura yako inaonekana!');
-      setTimeout(() => {
-        onPublish(newPhotoItem);
-      }, 900);
+      setStep('edit');
     }
   };
 
@@ -1143,6 +1361,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
       isUserPost: true,
       creatorIsVip: Boolean(user.isVip),
       filter,
+      filterStrength,
       effect,
       customEffect: activeCustomEffect || undefined,
       beauty,
@@ -1169,7 +1388,9 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
   const baseFilterCss = computeCombinedVideoFilterCss(
     filter,
     beauty,
-    beauty ? beautify : undefined
+    beauty ? beautify : undefined,
+    filterStrength,
+    effect
   );
   const combinedFilterCss = [
     baseFilterCss !== 'none' ? baseFilterCss : '',
@@ -1758,41 +1979,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
         </div>
       )}
 
-      {/* POST TIKTOK MODAL */}
-      {tiktokUploadModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-[#161823] text-white rounded-3xl p-6 border border-white/10 text-center space-y-4 shadow-2xl">
-            <div className="w-16 h-16 rounded-2xl bg-[#FE2C55]/20 text-[#FE2C55] flex items-center justify-center text-3xl mx-auto">
-              📤
-            </div>
-            <div>
-              <h3 className="font-display font-bold text-lg">POST TIKTOK</h3>
-              <p className="text-sm text-zinc-300 mt-2">
-                Video / Picha yako imeshahifadhiwa kwenye Gallery! Sasa gusa kitufe hapa chini kwenda TikTok kuipost mara moja!
-              </p>
-            </div>
-            <div className="flex flex-col gap-2 pt-2">
-              <a
-                href="https://www.tiktok.com/upload"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setTiktokUploadModalOpen(false)}
-                className="w-full py-3 rounded-xl bg-[#FE2C55] hover:bg-[#e52349] text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg"
-              >
-                <span>Fungua TikTok Upload</span>
-                <span>↗</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setTiktokUploadModalOpen(false)}
-                className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white/80 font-semibold text-xs"
-              >
-                Funga
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+
       <EffectHouseModal
         isOpen={showEffectHouseModal}
         sounds={sounds}
@@ -1855,11 +2042,151 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     </>
   );
 
-  // -------------------- STEP 2: FULL TIKTOK EDIT STUDIO (Trim, Text, Stickers, Effects, Filters, Music, Voiceover, Captions, Speed, Volume) --------------------
+  // -------------------- STEP 2: GALLERY (TikTok Gallery Grid) --------------------
+  if (step === 'gallery') {
+    const galleryItems = [
+      { id: 'g1', duration: '00:44', url: ASSET_IMAGES.danceCover },
+      { id: 'g2', duration: '00:32', url: ASSET_IMAGES.stemCover },
+      { id: 'g3', duration: '05:08', url: ASSET_IMAGES.travelCover },
+      { id: 'g4', duration: '03:28', url: ASSET_IMAGES.zaraAvatar },
+      { id: 'g5', duration: '00:12', url: ASSET_IMAGES.massAvatar },
+      { id: 'g6', duration: '02:20', url: ASSET_IMAGES.leoAvatar },
+      { id: 'g7', duration: '00:57', url: ASSET_IMAGES.danceCover },
+      { id: 'g8', duration: '00:38', url: ASSET_IMAGES.stemCover },
+      { id: 'g9', duration: '01:08', url: ASSET_IMAGES.travelCover },
+    ];
+    return (
+      <div className="fixed inset-0 z-50 bg-[#14141B] text-white flex flex-col">
+        <header className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+          <button
+            type="button"
+            onClick={() => setStep('camera')}
+            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <div className="flex items-center gap-1.5 cursor-pointer">
+            <span className="font-display font-bold text-sm">Recents</span>
+            <ChevronDown className="w-4 h-4 text-white/70" />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setRecordedPreviewUrl(galleryItems[selectedGalleryIdx].url);
+              setStep('edit');
+            }}
+            className="flex items-center gap-1 text-xs font-bold text-[#FE2C55]"
+          >
+            <Check className="w-4 h-4" />
+            <span>Select</span>
+          </button>
+        </header>
+
+        <div className="flex items-center gap-6 px-4 py-2 border-b border-white/10 text-xs font-bold">
+          {['All', 'Videos', 'Photos'].map((tb, idx) => (
+            <button
+              key={tb}
+              type="button"
+              className={`pb-1 relative ${idx === 0 ? 'text-white' : 'text-white/50'}`}
+            >
+              {tb}
+              {idx === 0 && <span className="absolute bottom-0 inset-x-0 h-0.5 bg-[#FE2C55] rounded-full" />}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-1 grid grid-cols-3 gap-1">
+          {galleryItems.map((item, idx) => {
+            const isSelected = selectedGalleryIdx === idx;
+            return (
+              <div
+                key={item.id}
+                onClick={() => setSelectedGalleryIdx(idx)}
+                className="relative aspect-[3/4] bg-zinc-900 overflow-hidden rounded-md cursor-pointer group"
+              >
+                <img
+                  src={item.url}
+                  alt={item.id}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                />
+                <div className="absolute inset-0 bg-black/10" />
+                <span className="absolute bottom-1.5 left-1.5 text-[10px] font-bold text-white drop-shadow bg-black/50 px-1 rounded">
+                  {item.duration}
+                </span>
+                {isSelected && (
+                  <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#FE2C55] text-white flex items-center justify-center text-xs font-extrabold shadow-lg">
+                    1
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="p-3 bg-zinc-950 border-t border-white/10 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-14 rounded-lg overflow-hidden border border-white/30 relative">
+              <img
+                src={galleryItems[selectedGalleryIdx].url}
+                alt="Selected"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#FE2C55] text-white flex items-center justify-center text-[9px] font-extrabold">
+                1
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setFilter('vivid');
+                setEffect('sparkle');
+                setDraftSavedToast('✨ AutoCut applied!');
+                setTimeout(() => setDraftSavedToast(null), 1500);
+              }}
+              className="px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold hover:bg-white/20"
+            >
+              AutoCut
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setRatio('3:4');
+                setDraftSavedToast('📐 Use layout applied!');
+                setTimeout(() => setDraftSavedToast(null), 1500);
+              }}
+              className="px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold hover:bg-white/20"
+            >
+              Use layout
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setRecordedPreviewUrl(galleryItems[selectedGalleryIdx].url);
+              setStep('edit');
+            }}
+            className="px-6 py-2.5 rounded-full bg-[#FE2C55] text-white font-display font-bold text-xs shadow-lg hover:bg-[#e52349]"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // -------------------- STEP 3: FULL TIKTOK EDIT STUDIO --------------------
   if (step === 'edit') {
+    const activeFilterLabel =
+      QUICK_CAMERA_FILTERS.find((qf) => qf.id === filter)?.label ||
+      CAMERA_FILTERS.find((cf) => cf.id === filter)?.label ||
+      'Normal';
+
     return (
       <div className="fixed inset-0 z-50 bg-black text-white flex flex-col overflow-hidden">
-        {/* Top Bar: Rudi nyuma | Add sound "Golden Rooftop Groove" | Next nyekundu */}
+        {/* Top Bar: Back arrow | Add sound pill (with X clear) | Aa & Next */}
         <header className="flex items-center justify-between gap-2 px-3 py-3 z-30 shrink-0">
           <button
             type="button"
@@ -1879,26 +2206,42 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={() => setShowSoundModal(true)}
-            className="px-3.5 py-2 rounded-full bg-white/15 border border-white/20 flex items-center justify-center gap-1.5 text-xs font-semibold min-w-0 max-w-[230px] sm:max-w-xs hover:bg-white/25 transition-colors"
-          >
-            <Music2 className="w-3.5 h-3.5 text-[#25F4EE] shrink-0" />
-            <span className="truncate">
-              {selectedSound ? `Add sound "${selectedSound.title}"` : 'Add sound "Golden Rooftop Groove"'}
-            </span>
-          </button>
+          <div className="flex items-center gap-1 max-w-[235px] rounded-full bg-zinc-900/90 border border-white/20 px-3 py-1.5 shadow-lg">
+            <button
+              type="button"
+              onClick={() => setShowSoundModal(true)}
+              className="flex items-center gap-1.5 text-xs font-semibold min-w-0 truncate"
+            >
+              <Music2 className="w-3.5 h-3.5 text-[#25F4EE] shrink-0" />
+              <span className="truncate">
+                {selectedSound ? selectedSound.title : 'Add sound'}
+              </span>
+            </button>
+            {selectedSound && (
+              <button
+                type="button"
+                aria-label="Clear sound"
+                onClick={() => {
+                  setSelectedSound(null);
+                  soundEngine.stop();
+                }}
+                className="w-4 h-4 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/30 shrink-0"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
 
           <button
             type="button"
             onClick={() => {
-              soundEngine.stop();
-              setStep('post');
+              setTextDraft(overlayText);
+              setShowTextModal(true);
             }}
-            className="px-4 py-2 rounded-full bg-[#FE2C55] text-white text-xs font-display font-bold shadow-md shadow-[#FE2C55]/30 hover:bg-[#e52349] shrink-0"
+            aria-label="Add text Aa"
+            className="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-display font-extrabold shrink-0"
           >
-            Next
+            Aa
           </button>
         </header>
 
@@ -1913,69 +2256,78 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 : 'w-full h-full'
             }`}
           >
-          {recordedPreviewUrl ? (
-            <video
-              src={recordedPreviewUrl}
-              autoPlay
-              loop
-              playsInline
-              muted={micVolume === 0}
-              className="w-full h-full object-cover"
-              style={{ filter: combinedFilterCss }}
+            {recordedPreviewUrl ? (
+              <video
+                src={recordedPreviewUrl}
+                autoPlay
+                loop
+                playsInline
+                muted={micVolume === 0}
+                className="w-full h-full object-cover transition-[filter,transform] duration-200"
+                style={{
+                  filter: combinedFilterCss,
+                  transform: computeEffectTransform(effect, false),
+                }}
+              />
+            ) : mode === 'TEXT' ? (
+              <div
+                className="w-full h-full flex items-center justify-center p-6"
+                style={{
+                  background: `linear-gradient(135deg, ${TEXT_BG_GRADIENTS[textBgIndex][0]}, ${TEXT_BG_GRADIENTS[textBgIndex][1]}, ${TEXT_BG_GRADIENTS[textBgIndex][2]})`,
+                }}
+              >
+                <p className="font-display font-bold text-2xl text-center">{textPostContent}</p>
+              </div>
+            ) : (
+              <img
+                src={capturedPhotoUrl || ASSET_IMAGES.danceCover}
+                alt="Edit preview"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-[filter,transform] duration-200"
+                style={{
+                  filter: combinedFilterCss,
+                  transform: computeEffectTransform(effect, false),
+                }}
+              />
+            )}
+
+            {/* Filter tint + Visual Effect Overlay */}
+            <EffectVisualOverlay
+              filter={filter}
+              filterStrength={filterStrength}
+              effect={effect}
+              customEffect={activeCustomEffect || undefined}
+              beauty={beauty}
+              beautyStrength={beautify.smoothSkin}
             />
-          ) : mode === 'TEXT' ? (
-            <div
-              className="w-full h-full flex items-center justify-center p-6"
-              style={{
-                background: `linear-gradient(135deg, ${TEXT_BG_GRADIENTS[textBgIndex][0]}, ${TEXT_BG_GRADIENTS[textBgIndex][1]}, ${TEXT_BG_GRADIENTS[textBgIndex][2]})`,
-              }}
-            >
-              <p className="font-display font-bold text-2xl text-center">{textPostContent}</p>
-            </div>
-          ) : (
-            <img
-              src={capturedPhotoUrl || ASSET_IMAGES.danceCover}
-              alt="Edit preview"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-              style={{ filter: combinedFilterCss }}
-            />
-          )}
 
-          {/* Filter tint + Visual Effect Overlay */}
-          <EffectVisualOverlay
-            filter={filter}
-            effect={effect}
-            customEffect={activeCustomEffect || undefined}
-          />
+            {overlayText && (
+              <div className="absolute inset-x-8 top-1/4 flex justify-center pointer-events-none z-10">
+                <span className="px-4 py-1.5 rounded-xl bg-black/65 text-white font-display font-bold text-lg shadow-lg">
+                  {overlayText}
+                </span>
+              </div>
+            )}
 
-          {overlayText && (
-            <div className="absolute inset-x-8 top-1/4 flex justify-center pointer-events-none z-10">
-              <span className="px-4 py-1.5 rounded-xl bg-black/65 text-white font-display font-bold text-lg shadow-lg">
-                {overlayText}
-              </span>
-            </div>
-          )}
+            {splitPoints.length > 0 && (
+              <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] font-bold text-[#25F4EE]">
+                {splitPoints.length + 1} Split Clips · Active #{selectedSegmentIdx + 1}
+              </div>
+            )}
 
-          {splitPoints.length > 0 && (
-            <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] font-bold text-[#25F4EE]">
-              {splitPoints.length + 1} Split Clips · Active #{selectedSegmentIdx + 1}
-            </div>
-          )}
-
-          {/* Movable, Resizable, Rotatable Stickers Canvas */}
-          <StickerCanvas stickers={stickers} editable={true} onChangeStickers={setStickers} />
+            {/* Movable, Resizable, Rotatable Stickers Canvas */}
+            <StickerCanvas stickers={stickers} editable={true} onChangeStickers={setStickers} />
           </div>
 
-          {/* Right Vertical TikTok Edit Rail: Stickers, Text, Filters, Effects, Beautify, Sound, Trim */}
-          <div className="absolute right-2.5 top-3 z-30 flex flex-col items-center gap-3 py-1">
+          {/* Right Vertical TikTok Edit Rail: Aa Text, Stickers, Filters, Effects, Voice, Captions, Trim */}
+          <div className="absolute right-2.5 top-3 z-30 flex flex-col items-center gap-2.5 py-1">
             {[
+              { id: 'text', label: 'Aa Text', icon: Type, active: Boolean(overlayText), action: () => { setTextDraft(overlayText); setShowTextModal(true); } },
               { id: 'stickers', label: 'Stickers', icon: Smile, active: stickers.length > 0, action: () => setShowStickerModal(true) },
-              { id: 'text', label: 'Text', icon: Type, active: Boolean(overlayText), action: () => { setTextDraft(overlayText); setShowTextModal(true); } },
-              { id: 'filters', label: 'Filters', icon: Wand2, active: filter !== 'none', action: () => setShowFiltersSheet(true) },
+              { id: 'filters', label: 'Filters', icon: Wand2, active: filter !== 'none' && filter !== 'natural', action: () => setShowFiltersSheet(true) },
               { id: 'effects', label: 'Effects', icon: Sparkles, active: effect !== 'none', action: () => setShowEffectsSheet(true) },
-              { id: 'beautify', label: 'Beautify', icon: Sparkles, active: beauty, action: () => setShowBeautifySheet(true) },
-              { id: 'music', label: 'Sound', icon: Music2, active: Boolean(selectedSound), action: () => setShowSoundModal(true) },
+              { id: 'voice', label: 'Voice', icon: Mic, active: voiceoverRecorded || voiceEffectsEnabled, action: () => setActiveEditPanel((p) => (p === 'volume' ? 'none' : 'volume')) },
+              { id: 'captions', label: 'Captions', icon: Captions, active: captionsEnabled, action: () => setCaptionsEnabled((c) => !c) },
               { id: 'trim', label: 'Trim', icon: Scissors, active: trimStart > 0 || trimEnd < 100 || activeEditPanel === 'trim', action: () => setActiveEditPanel((p) => (p === 'trim' ? 'none' : 'trim')) },
             ].map((tool) => {
               const Icon = tool.icon;
@@ -2177,108 +2529,91 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 })}
               </div>
             </div>
-
-            {/* Auto captions from sound & Allow others use my sound */}
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
-              <button
-                type="button"
-                onClick={() => {
-                  const next = !captionsEnabled;
-                  setCaptionsEnabled(next);
-                  onUpdateSettings?.({ autoCaptionsFromSound: next });
-                }}
-                className={`p-2 rounded-xl border text-left font-semibold ${
-                  captionsEnabled ? 'border-[#25F4EE] bg-[#25F4EE]/15 text-[#25F4EE]' : 'border-white/15 bg-white/5 text-white/75'
-                }`}
-              >
-                Auto captions: {captionsEnabled ? 'ON' : 'OFF'}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onUpdateSettings?.({
-                    allowOthersUseMySound: settings?.allowOthersUseMySound === false,
-                  })
-                }
-                className={`p-2 rounded-xl border text-left font-semibold ${
-                  settings?.allowOthersUseMySound !== false
-                    ? 'border-[#FE2C55] bg-[#FE2C55]/15 text-white'
-                    : 'border-white/15 bg-white/5 text-white/75'
-                }`}
-              >
-                Use my sound: {settings?.allowOthersUseMySound !== false ? 'ON' : 'OFF'}
-              </button>
-            </div>
           </div>
         )}
 
-        {activeEditPanel === 'voiceover' && (
-          <div className="px-4 py-3 bg-[#14141B] border-t border-white/10 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold">{voiceoverRecorded ? 'Voiceover track recorded' : 'Tap to record Voiceover'}</p>
-              <p className="text-[11px] text-white/60">Layer your voice over the video</p>
+        {/* Live Scrollable Filters Row + 0-100 Strength Slider on Edit Page */}
+        <div className="px-3 pt-2 pb-1.5 bg-zinc-950 border-t border-white/10 space-y-2 shrink-0">
+          {filter !== 'none' && filter !== 'natural' && (
+            <div className="flex items-center gap-2.5 px-2">
+              <span className="text-[11px] font-bold text-[#25F4EE] whitespace-nowrap">
+                {activeFilterLabel}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={filterStrength}
+                onChange={(e) => setFilterStrength(Number(e.target.value))}
+                aria-label="Filter strength"
+                className="flex-1 h-1 accent-[#FE2C55]"
+              />
+              <span className="text-[11px] font-bold tabular-nums w-8 text-right text-white/80">
+                {filterStrength}%
+              </span>
             </div>
+          )}
+
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            {QUICK_CAMERA_FILTERS.map((qf) => {
+              const selected =
+                qf.id === 'none' ? filter === 'none' || filter === 'natural' : filter === qf.id;
+              return (
+                <button
+                  key={qf.id}
+                  type="button"
+                  onClick={() => {
+                    setFilter(qf.id);
+                    setFilterStrength(100);
+                  }}
+                  className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 transition-all border ${
+                    selected
+                      ? 'bg-white text-black border-white shadow'
+                      : 'bg-white/10 text-white/80 border-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  {qf.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Bottom Bar: AutoCut pill center + Your Story white button + Next red button */}
+          <div className="flex items-center justify-between gap-2 pt-1 pb-2">
             <button
               type="button"
-              onClick={() => setVoiceoverRecorded((v) => !v)}
-              className={`px-4 py-2 rounded-full text-xs font-bold ${
-                voiceoverRecorded ? 'bg-emerald-500 text-black' : 'bg-[#FE2C55] text-white'
-              }`}
+              onClick={() => {
+                setFilter('vivid');
+                setFilterStrength(100);
+                setEffect('sparkle');
+                setDraftSavedToast('✨ AutoCut applied!');
+                setTimeout(() => setDraftSavedToast(null), 1500);
+              }}
+              className="px-3.5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold shrink-0"
             >
-              {voiceoverRecorded ? 'Recorded ✓' : 'Record Voiceover'}
+              AutoCut
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePublish}
+              disabled={posting}
+              className="flex-1 h-11 rounded-full bg-white text-black font-display font-bold text-xs shadow hover:bg-zinc-100"
+            >
+              Your Story
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.stop();
+                setStep('post');
+              }}
+              className="flex-1 h-11 rounded-full bg-[#FE2C55] hover:bg-[#e52349] text-white font-display font-bold text-xs shadow-lg shadow-[#FE2C55]/25"
+            >
+              Next
             </button>
           </div>
-        )}
-
-        {/* TikTok Photo & Video Edit Toolbar: Filters, Text, Stickers, Crop */}
-        <div className="px-4 py-3 bg-zinc-950 border-t border-white/10 flex items-center justify-around text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => setShowFiltersSheet(true)}
-            className="flex flex-col items-center gap-1 text-white/90 hover:text-[#FE2C55] transition-colors"
-          >
-            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-              <Wand2 className="w-4 h-4 text-[#FE2C55]" />
-            </div>
-            <span>Filters</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTextDraft(overlayText);
-              setShowTextModal(true);
-            }}
-            className="flex flex-col items-center gap-1 text-white/90 hover:text-[#25F4EE] transition-colors"
-          >
-            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-              <Type className="w-4 h-4 text-[#25F4EE]" />
-            </div>
-            <span>Text</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowStickerModal(true)}
-            className="flex flex-col items-center gap-1 text-white/90 hover:text-[#FACE15] transition-colors"
-          >
-            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-              <Smile className="w-4 h-4 text-[#FACE15]" />
-            </div>
-            <span>Stickers</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setRatio((r) => (r === 'full' ? '3:4' : r === '3:4' ? '1:1' : 'full'));
-              setDraftSavedToast('📐 Crop ratio adjusted!');
-              setTimeout(() => setDraftSavedToast(null), 1500);
-            }}
-            className="flex flex-col items-center gap-1 text-white/90 hover:text-purple-400 transition-colors"
-          >
-            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-              <Crop className="w-4 h-4 text-purple-400" />
-            </div>
-            <span>Crop</span>
-          </button>
         </div>
 
         {renderSharedModals()}
@@ -2286,11 +2621,18 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
     );
   }
 
-  // -------------------- STEP 3: POST DETAILS PAGE --------------------
+  // -------------------- STEP 4: POST DETAILS PAGE --------------------
   if (step === 'post') {
+    const privacyLabel =
+      visibility === 'everyone'
+        ? 'Everyone can view this post'
+        : visibility === 'friends'
+        ? 'Friends can view this post'
+        : 'Only you can view this post';
+
     return (
       <div className="fixed inset-0 z-50 bg-white dark:bg-[#0B0B0F] text-[#161823] dark:text-[#F5F5F7] flex flex-col">
-        <header className="flex items-center justify-between px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+        <header className="flex items-center justify-between px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
           <button
             type="button"
             onClick={() => setStep('edit')}
@@ -2300,87 +2642,89 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
             <ArrowLeft className="w-5 h-5" />
           </button>
           <h1 className="font-display font-bold text-base">Post</h1>
-          <div className="w-10" />
+          <button
+            type="button"
+            onClick={() => setShowPostPreviewModal(true)}
+            className="px-3 py-1.5 rounded-full bg-[#F1F1F2] dark:bg-zinc-800 text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-700"
+          >
+            Preview
+          </button>
         </header>
 
         <div className="flex-1 overflow-y-auto px-4 py-4">
           <div className="max-w-2xl mx-auto space-y-5 pb-24">
-            {/* Quick After-Record Edit Bar: Add sound, text, sticker, filter, effect, caption */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              {[
-                { label: selectedSound ? selectedSound.title : 'Add sound', icon: Music2, active: Boolean(selectedSound), onClick: () => setShowSoundModal(true) },
-                { label: 'Add text', icon: Type, active: Boolean(overlayText), onClick: () => { setTextDraft(overlayText); setShowTextModal(true); } },
-                { label: `Add sticker${stickers.length ? ` (${stickers.length})` : ''}`, icon: Smile, active: stickers.length > 0, onClick: () => setShowStickerModal(true) },
-                { label: filter !== 'none' ? `Filter: ${filter}` : 'Add filter', icon: Wand2, active: filter !== 'none', onClick: () => setShowFiltersSheet(true) },
-                { label: effect !== 'none' ? `Effect: ${effect}` : 'Add effect', icon: Sparkles, active: effect !== 'none', onClick: () => setShowEffectsSheet(true) },
-                { label: captionsEnabled ? 'Captions ON' : 'Auto captions', icon: Captions, active: captionsEnabled, onClick: () => setCaptionsEnabled((c) => !c) },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={item.onClick}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 border ${
-                      item.active
-                        ? 'border-[#FE2C55] bg-[#FE2C55]/10 text-[#FE2C55]'
-                        : 'border-zinc-200 dark:border-zinc-800 bg-[#F8F8F8] dark:bg-zinc-900'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Description + Preview */}
+            {/* Description left + Video thumbnail with Edit cover right */}
             <div className="flex gap-3.5 items-start">
               <div className="flex-1 space-y-2.5">
-                <label className="block text-xs font-semibold text-[#52545E] dark:text-zinc-400">
-                  Add caption
-                </label>
                 <textarea
                   rows={4}
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
-                  placeholder="Describe your post, add mentions, or share the story..."
+                  placeholder="Add description..."
                   className="w-full p-3 rounded-xl bg-[#F8F8F8] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#FE2C55]/50 resize-none"
                 />
-                <div>
-                  <label className="block text-xs font-semibold text-[#52545E] dark:text-zinc-400 mb-1.5">
-                    Add hashtag
-                  </label>
-                  <input
-                    type="text"
-                    value={hashtagsInput}
-                    onChange={(e) => setHashtagsInput(e.target.value)}
-                    placeholder="#shandeup #fyp"
-                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none"
-                  />
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {QUICK_HASHTAGS.map((tag) => (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() => {
-                          if (!hashtagsInput.toLowerCase().includes(`#${tag.toLowerCase()}`)) {
-                            setHashtagsInput((prev) => `${prev.trim()} #${tag}`.trim());
-                          }
-                        }}
-                        className="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-xs font-medium hover:bg-zinc-200 dark:hover:bg-zinc-700"
-                      >
-                        #{tag}
-                      </button>
-                    ))}
-                  </div>
+
+                {/* # Hashtags and @ Mention pills */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCaption((prev) => (prev.endsWith(' ') || prev === '' ? `${prev}#` : `${prev} #`));
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-[#F1F1F2] dark:bg-zinc-800 text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  >
+                    # Hashtags
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCaption((prev) => (prev.endsWith(' ') || prev === '' ? `${prev}@` : `${prev} @`));
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-[#F1F1F2] dark:bg-zinc-800 text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-700"
+                  >
+                    @ Mention
+                  </button>
+                </div>
+
+                {/* Quick mention friends & hashtags suggestions */}
+                <div className="flex flex-wrap gap-1.5">
+                  {['@zara.beats', '@leo.stem', '@young.bee'].map((handle) => (
+                    <button
+                      key={handle}
+                      type="button"
+                      onClick={() => {
+                        if (!caption.includes(handle)) {
+                          setCaption((prev) => `${prev.trim()} ${handle}`.trim());
+                        }
+                      }}
+                      className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-[11px] font-semibold text-[#52545E] dark:text-zinc-300"
+                    >
+                      {handle}
+                    </button>
+                  ))}
+                  {QUICK_HASHTAGS.slice(0, 4).map((tag) => (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => {
+                        if (!hashtagsInput.toLowerCase().includes(`#${tag.toLowerCase()}`)) {
+                          setHashtagsInput((prev) => `${prev.trim()} #${tag}`.trim());
+                        }
+                      }}
+                      className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-[11px] font-semibold"
+                    >
+                      #{tag}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Cover Preview + Quick Stickers Button on Post Edit Page */}
+              {/* Cover Preview with "Edit cover" */}
               <div className="flex flex-col items-center gap-2 shrink-0">
-                <div
-                  className="w-28 aspect-[9/16] rounded-xl overflow-hidden bg-black relative border border-zinc-200 dark:border-zinc-800 flex items-center justify-center"
+                <button
+                  type="button"
+                  onClick={() => setShowEditCoverModal(true)}
+                  className="w-28 aspect-[9/16] rounded-xl overflow-hidden bg-black relative border border-zinc-200 dark:border-zinc-800 flex items-center justify-center group"
                   style={
                     mode === 'TEXT'
                       ? {
@@ -2410,8 +2754,11 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                   ) : null}
                   <EffectVisualOverlay
                     filter={filter}
+                    filterStrength={filterStrength}
                     effect={effect}
                     customEffect={activeCustomEffect || undefined}
+                    beauty={beauty}
+                    beautyStrength={beautify.smoothSkin}
                   />
                   {(overlayText || (mode === 'TEXT' && textPostContent)) && (
                     <span className="px-2 py-1 text-white text-[11px] font-bold text-center break-words z-10">
@@ -2419,84 +2766,33 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                     </span>
                   )}
                   <StickerCanvas stickers={stickers} editable={false} />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowStickerModal(true)}
-                  className="w-28 py-1.5 rounded-lg bg-[#F1F1F2] dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-bold flex items-center justify-center gap-1"
-                >
-                  <Smile className="w-3.5 h-3.5 text-[#FE2C55]" />
-                  <span>Stickers{stickers.length > 0 ? ` (${stickers.length})` : ''}</span>
+                  <span className="absolute bottom-0 inset-x-0 py-1 bg-black/70 text-white text-[10px] font-bold text-center z-20">
+                    Edit cover
+                  </span>
                 </button>
               </div>
             </div>
 
-            {/* Add Location */}
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#52545E] dark:text-zinc-400">
-                Add location
-              </label>
-              <div className="relative">
-                <MapPin className="w-4 h-4 text-[#FE2C55] absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={locationInput}
-                  onChange={(e) => setLocationInput(e.target.value)}
-                  placeholder="Add city or place..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8F8F8] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none"
-                />
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {LOCATION_SUGGESTIONS.map((loc) => (
-                  <button
-                    key={loc}
-                    type="button"
-                    onClick={() => setLocationInput(loc)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-                      locationInput === loc
-                        ? 'bg-[#FE2C55] text-white'
-                        : 'bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700'
-                    }`}
-                  >
-                    {loc}
-                  </button>
-                ))}
-              </div>
-            </div>
+            {/* TikTok Post Settings List: Everyone can view this post >, Link >, Share >, More > */}
+            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden bg-white dark:bg-[#111118]">
+              <button
+                type="button"
+                onClick={() => setShowVisibilityPicker((v) => !v)}
+                className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Globe className="w-4 h-4 text-zinc-500" />
+                  <span className="text-sm font-medium">{privacyLabel}</span>
+                </div>
+                <span className="text-zinc-400 text-sm font-bold">&gt;</span>
+              </button>
 
-            {/* Feed Topic */}
-            <div>
-              <label className="block text-xs font-semibold text-[#52545E] dark:text-zinc-400 mb-2">
-                Feed Topic
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {(['For You', 'STEM', 'Community'] as FeedTab[]).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                      category === cat
-                        ? 'bg-[#161823] dark:bg-white text-white dark:text-[#161823]'
-                        : 'bg-[#F1F1F2] dark:bg-zinc-900 text-[#52545E] dark:text-zinc-300'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Who can watch & Toggles + Schedule post */}
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
-              <div className="p-3.5 bg-[#F8F8F8] dark:bg-zinc-900/70">
-                <p className="text-sm font-semibold mb-2.5">Who can watch this video</p>
-                <div className="grid grid-cols-3 gap-2">
+              {showVisibilityPicker && (
+                <div className="px-4 py-3 bg-[#F8F8F8] dark:bg-zinc-900/70 grid grid-cols-3 gap-2">
                   {[
                     { id: 'everyone' as const, label: 'Everyone', icon: Globe },
                     { id: 'friends' as const, label: 'Friends', icon: Users },
-                    { id: 'only_you' as const, label: 'Only you', icon: Lock },
+                    { id: 'only_you' as const, label: 'Only me', icon: Lock },
                   ].map((opt) => {
                     const Icon = opt.icon;
                     const active = visibility === opt.id;
@@ -2504,7 +2800,10 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => setVisibility(opt.id)}
+                        onClick={() => {
+                          setVisibility(opt.id);
+                          setShowVisibilityPicker(false);
+                        }}
                         className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold border transition-all ${
                           active
                             ? 'border-[#FE2C55] bg-[#FE2C55]/10 text-[#FE2C55]'
@@ -2517,74 +2816,121 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                     );
                   })}
                 </div>
-              </div>
+              )}
 
-              {[
-                { label: 'Allow comment', value: allowComments, set: setAllowComments },
-                { label: 'Allow Duet', value: allowDuet, set: setAllowDuet },
-                { label: 'Allow Stitch', value: allowStitch, set: setAllowStitch },
-                { label: 'Save to device', value: saveToDevice, set: setSaveToDevice },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-center justify-between px-4 py-3.5 bg-white dark:bg-[#0B0B0F]"
-                >
-                  <span className="text-sm font-medium">{item.label}</span>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={item.value}
-                    onClick={() => item.set(!item.value)}
-                    className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
-                      item.value ? 'bg-[#FE2C55]' : 'bg-zinc-300 dark:bg-zinc-700'
-                    }`}
-                  >
-                    <span
-                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                        item.value ? 'translate-x-5' : 'translate-x-0'
-                      }`}
-                    />
-                  </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLocationInput((prev) => prev || LOCATION_SUGGESTIONS[0]);
+                  setDraftSavedToast('🔗 Location link attached');
+                  setTimeout(() => setDraftSavedToast(null), 1600);
+                }}
+                className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                <div className="flex items-center gap-2.5">
+                  <MapPin className="w-4 h-4 text-zinc-500" />
+                  <span className="text-sm font-medium">
+                    {locationInput ? `Link · ${locationInput}` : 'Link'}
+                  </span>
                 </div>
-              ))}
+                <span className="text-zinc-400 text-sm font-bold">&gt;</span>
+              </button>
 
-              {/* Schedule post */}
-              <div className="px-4 py-3.5 bg-white dark:bg-[#0B0B0F] space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#FE2C55]" />
-                    <span className="text-sm font-medium">Schedule post</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategory((c) => (c === 'For You' ? 'Community' : c === 'Community' ? 'STEM' : 'For You'));
+                }}
+                className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Users className="w-4 h-4 text-zinc-500" />
+                  <span className="text-sm font-medium">Share · {category}</span>
+                </div>
+                <span className="text-zinc-400 text-sm font-bold">&gt;</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowPostMoreOptions((m) => !m)}
+                className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900"
+              >
+                <div className="flex items-center gap-2.5">
+                  <SlidersHorizontal className="w-4 h-4 text-zinc-500" />
+                  <span className="text-sm font-medium">More</span>
+                </div>
+                <span className="text-zinc-400 text-sm font-bold">&gt;</span>
+              </button>
+
+              {showPostMoreOptions && (
+                <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                  {[
+                    { label: 'Allow comments', value: allowComments, set: setAllowComments },
+                    { label: 'Allow Duet', value: allowDuet, set: setAllowDuet },
+                    { label: 'Allow Stitch', value: allowStitch, set: setAllowStitch },
+                    { label: 'Save to device', value: saveToDevice, set: setSaveToDevice },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center justify-between px-4 py-3 bg-[#F8F8F8] dark:bg-zinc-900/60"
+                    >
+                      <span className="text-sm font-medium">{item.label}</span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={item.value}
+                        onClick={() => item.set(!item.value)}
+                        className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
+                          item.value ? 'bg-[#FE2C55]' : 'bg-zinc-300 dark:bg-zinc-700'
+                        }`}
+                      >
+                        <span
+                          className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                            item.value ? 'translate-x-5' : 'translate-x-0'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  ))}
+                  <div className="px-4 py-3 bg-[#F8F8F8] dark:bg-zinc-900/60 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-[#FE2C55]" />
+                        <span className="text-sm font-medium">Schedule post</span>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={scheduleEnabled}
+                        onClick={() => setScheduleEnabled((s) => !s)}
+                        className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
+                          scheduleEnabled ? 'bg-[#FE2C55]' : 'bg-zinc-300 dark:bg-zinc-700'
+                        }`}
+                      >
+                        <span
+                          className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                            scheduleEnabled ? 'translate-x-5' : 'translate-x-0'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    {scheduleEnabled && (
+                      <input
+                        type="datetime-local"
+                        value={scheduledAt}
+                        onChange={(e) => setScheduledAt(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-medium"
+                      />
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={scheduleEnabled}
-                    onClick={() => setScheduleEnabled((s) => !s)}
-                    className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
-                      scheduleEnabled ? 'bg-[#FE2C55]' : 'bg-zinc-300 dark:bg-zinc-700'
-                    }`}
-                  >
-                    <span
-                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                        scheduleEnabled ? 'translate-x-5' : 'translate-x-0'
-                      }`}
-                    />
-                  </button>
                 </div>
-                {scheduleEnabled && (
-                  <input
-                    type="datetime-local"
-                    value={scheduledAt}
-                    onChange={(e) => setScheduledAt(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium"
-                  />
-                )}
-              </div>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0F]">
+        {/* Bottom Buttons: Drafts grey button + Red Post button */}
+        <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0B0B0F] shrink-0">
           {draftSavedToast && (
             <p className="text-center text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-2">
               {draftSavedToast}
@@ -2620,29 +2966,118 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 setDraftSavedToast('Saved to Drafts!');
                 window.setTimeout(() => setDraftSavedToast(null), 2200);
               }}
-              className="flex-1 h-12 rounded-xl border border-zinc-300 dark:border-zinc-700 font-semibold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center justify-center gap-1.5"
+              className="flex-1 h-12 rounded-xl bg-[#F1F1F2] dark:bg-zinc-800 font-semibold text-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 flex items-center justify-center gap-1.5"
             >
               <Save className="w-4 h-4" />
-              <span>Save as Draft{draftCount > 0 ? ` (${draftCount})` : ''}</span>
-            </button>
-            <button
-              type="button"
-              onClick={handlePostTikTok}
-              className="flex-1 h-12 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-md"
-            >
-              <span>📤</span>
-              <span>POST TIKTOK</span>
+              <span>Drafts{draftCount > 0 ? ` (${draftCount})` : ''}</span>
             </button>
             <button
               type="button"
               disabled={posting}
               onClick={handlePublish}
-              className="flex-[2] h-12 rounded-xl bg-[#FE2C55] hover:bg-[#e52349] text-white font-display font-bold text-sm shadow-lg shadow-[#FE2C55]/25"
+              className="flex-[1.6] h-12 rounded-xl bg-[#FE2C55] hover:bg-[#e52349] text-white font-display font-bold text-sm shadow-lg shadow-[#FE2C55]/25"
             >
               {posting ? 'Posting...' : scheduleEnabled ? 'Schedule Post' : 'Post'}
             </button>
           </div>
         </div>
+
+        {/* Preview Modal */}
+        {showPostPreviewModal && (
+          <div
+            className="fixed inset-0 z-50 bg-black flex items-center justify-center"
+            onClick={() => setShowPostPreviewModal(false)}
+          >
+            <div className="relative w-full max-w-md h-full bg-black overflow-hidden">
+              {recordedPreviewUrl ? (
+                <video
+                  src={recordedPreviewUrl}
+                  autoPlay
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover"
+                  style={{ filter: combinedFilterCss }}
+                />
+              ) : (
+                <img
+                  src={capturedPhotoUrl || ASSET_IMAGES.danceCover}
+                  alt="Full preview"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  style={{ filter: combinedFilterCss }}
+                />
+              )}
+              <EffectVisualOverlay
+                filter={filter}
+                filterStrength={filterStrength}
+                effect={effect}
+                customEffect={activeCustomEffect || undefined}
+                beauty={beauty}
+                beautyStrength={beautify.smoothSkin}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPostPreviewModal(false)}
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="absolute bottom-8 left-4 right-16 text-white space-y-1">
+                <p className="font-bold text-sm">@{user.username}</p>
+                <p className="text-xs opacity-90">{caption || 'Describe your video...'}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Edit Cover Modal */}
+        {showEditCoverModal && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center"
+            onClick={() => setShowEditCoverModal(false)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md bg-white dark:bg-[#14141B] rounded-t-3xl sm:rounded-2xl p-5 space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-display font-bold text-base">Select cover</h3>
+                <button
+                  type="button"
+                  onClick={() => setShowEditCoverModal(false)}
+                  className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {[ASSET_IMAGES.danceCover, ASSET_IMAGES.stemCover, ASSET_IMAGES.travelCover].map(
+                  (imgUrl) => (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      onClick={() => {
+                        setCapturedPhotoUrl(imgUrl);
+                        setShowEditCoverModal(false);
+                      }}
+                      className={`aspect-[3/4] rounded-xl overflow-hidden border-2 ${
+                        capturedPhotoUrl === imgUrl ? 'border-[#FE2C55]' : 'border-transparent'
+                      }`}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt="Cover option"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
         {renderSharedModals()}
       </div>
     );
@@ -2686,7 +3121,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                   autoPlay
                   playsInline
                   muted
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
+                  className={`absolute inset-0 w-full h-full object-cover transition-[filter,transform,opacity] duration-200 ${
                     cameraReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
                   }`}
                   style={{
@@ -2708,7 +3143,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                         : 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900&auto=format&fit=crop&q=80'
                     }
                     alt={facingMode === 'user' ? 'Kamera ya mbele live' : 'Kamera ya nyuma live'}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-200"
+                    className="absolute inset-0 w-full h-full object-cover transition-[filter,transform] duration-200"
                     style={{
                       filter: combinedFilterCss,
                       transform: computeEffectTransform(effect, facingMode === 'user'),
@@ -2728,7 +3163,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 <img
                   src={capturedPhotoUrl}
                   alt="Captured frame"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover transition-[filter,transform] duration-200"
                   style={{ filter: combinedFilterCss }}
                 />
               )}
@@ -2741,23 +3176,35 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                   loop
                   playsInline
                   muted
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover transition-[filter,transform] duration-200"
                   style={{ filter: combinedFilterCss }}
                 />
               )}
             </>
           )}
 
+          {/* 3x3 Camera Composition Grid Overlay */}
+          {showGrid && (
+            <div className="absolute inset-0 pointer-events-none z-10 grid grid-cols-3 grid-rows-3">
+              {Array.from({ length: 9 }).map((_, idx) => (
+                <div key={idx} className="border border-white/25" />
+              ))}
+            </div>
+          )}
+
           {/* Flash Brightness Overlay */}
           {flashOn && (
-            <div className="absolute inset-0 pointer-events-none ring-8 ring-inset ring-white/55 bg-white/10" />
+            <div className="absolute inset-0 pointer-events-none ring-8 ring-inset ring-white/55 bg-white/15" />
           )}
 
           {/* Filter Color Tint & Active Visual Effects */}
           <EffectVisualOverlay
             filter={filter}
+            filterStrength={filterStrength}
             effect={effect}
             customEffect={activeCustomEffect || undefined}
+            beauty={beauty}
+            beautyStrength={beautify.smoothSkin}
           />
 
           {/* Text Sticker Overlay */}
@@ -2771,6 +3218,20 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
 
           {/* Interactive Movable/Resizable/Rotatable Stickers on Camera */}
           <StickerCanvas stickers={stickers} editable={true} onChangeStickers={setStickers} />
+
+          {/* "Show face" white centered prompt when face is not fully shown */}
+          {!cameraWarmup && !faceDetected && !recordedPreviewUrl && !capturedPhotoUrl && mode !== 'TEXT' && (
+            <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-20">
+              <span className="text-white text-sm font-semibold tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                Show face
+              </span>
+            </div>
+          )}
+
+          {/* First 1 second black camera warmup screen */}
+          {cameraWarmup && (
+            <div className="absolute inset-0 z-30 bg-black pointer-events-none" />
+          )}
         </div>
 
         {/* Recording Progress Bar at very top */}
@@ -2792,7 +3253,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           </div>
         )}
 
-        {/* TOP BAR: X kushoto, katikati Add sound, kulia Flip camera */}
+        {/* TOP BAR: White X left, Dark grey pill with music icon + "Add sound" + X clear center */}
         <div className="absolute top-3 inset-x-3 z-30 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -2803,21 +3264,36 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
             aria-label="Close camera"
             className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center hover:bg-black/65 shrink-0 shadow-md text-white transition-colors"
           >
-            <X className="w-6 h-6" />
+            <X className="w-6 h-6 text-white" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowSoundModal(true)}
-            className="px-4 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center gap-2 text-xs font-bold max-w-[230px] truncate hover:bg-black/75 shadow-md text-white transition-all"
-          >
-            <Music2 className="w-4 h-4 text-[#25F4EE] shrink-0" />
-            <span className="truncate">
-              {selectedSound ? `Add sound · ${selectedSound.title}` : 'Add sound'}
-            </span>
-          </button>
+          <div className="px-3.5 py-1.5 rounded-full bg-zinc-900/85 backdrop-blur-md border border-white/15 flex items-center gap-2 max-w-[240px] shadow-lg text-white">
+            <button
+              type="button"
+              onClick={() => setShowSoundModal(true)}
+              className="flex items-center gap-1.5 text-xs font-bold min-w-0 truncate"
+            >
+              <Music2 className="w-3.5 h-3.5 text-[#25F4EE] shrink-0" />
+              <span className="truncate">
+                {selectedSound ? selectedSound.title : 'Add sound'}
+              </span>
+            </button>
+            {selectedSound && (
+              <button
+                type="button"
+                aria-label="Clear sound"
+                onClick={() => {
+                  setSelectedSound(null);
+                  soundEngine.stop();
+                }}
+                className="w-4 h-4 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center shrink-0"
+              >
+                <X className="w-2.5 h-2.5 text-white" />
+              </button>
+            )}
+          </div>
 
-          <div className="w-10 h-10 shrink-0" />
+          <div className="w-10 shrink-0" />
         </div>
 
         {/* Floating toast notification */}
@@ -2830,104 +3306,193 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           </div>
         )}
 
-        {/* RIGHT SIDE VERTICAL TOOLS: Flip, Timer, Flash, Beauty, Filters - kama TikTok */}
-        <div className="absolute right-2.5 top-16 z-30 flex flex-col items-center gap-3 py-1">
+        {/* TOP RIGHT VERTICAL ICONS, WHITE: Flip, Flash (star), Timer (clock), Grid, Expand, Beauty (person with red dot), Down arrow */}
+        <div className="absolute right-3 top-16 z-30 flex flex-col items-center gap-2 py-1">
           {/* Flip */}
           <button
             type="button"
             onClick={badilishaKamera}
-            aria-label="Flip"
-            className="flex flex-col items-center gap-0.5 min-w-[44px] shrink-0"
+            aria-label="Flip camera"
+            className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md flex items-center justify-center text-white shadow transition-transform active:scale-95"
           >
-            <div className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md flex items-center justify-center text-white shadow">
-              <RefreshCw className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] font-semibold text-white drop-shadow">Flip</span>
+            <RefreshCw className="w-4 h-4 text-white" />
           </button>
 
-          {/* Timer */}
+          {/* Flash (star) */}
+          <button
+            type="button"
+            onClick={toggleFlashLight}
+            aria-label="Flash"
+            className={`relative w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow ${
+              flashOn ? 'bg-[#FACE15] text-black' : 'bg-black/45 text-white hover:bg-black/65'
+            }`}
+          >
+            <Star className={`w-4 h-4 ${flashOn ? 'fill-black text-black' : 'text-white'}`} />
+            {!flashOn && (
+              <span className="pointer-events-none absolute w-5 h-[1.5px] bg-white rotate-45 rounded-full" />
+            )}
+          </button>
+
+          {/* Timer (clock) */}
           <button
             type="button"
             onClick={() => setTimerSec((t) => (t === 0 ? 3 : t === 3 ? 10 : 0))}
             aria-label="Timer"
-            className="flex flex-col items-center gap-0.5 min-w-[44px] shrink-0"
+            className={`relative w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow ${
+              timerSec !== 0 ? 'bg-[#FE2C55] text-white' : 'bg-black/45 text-white hover:bg-black/65'
+            }`}
           >
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-colors shadow ${
-                timerSec !== 0 ? 'bg-[#FE2C55] text-white' : 'bg-black/45 text-white hover:bg-black/65'
-              }`}
-            >
-              <Clock className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] font-semibold text-white drop-shadow">
-              {timerSec === 0 ? 'Timer' : `${timerSec}s`}
-            </span>
+            <Clock className="w-4 h-4 text-white" />
+            {timerSec !== 0 && (
+              <span className="absolute -bottom-1 -right-1 px-1 rounded-full bg-white text-black text-[9px] font-extrabold leading-tight">
+                {timerSec}s
+              </span>
+            )}
           </button>
 
-          {/* Flash */}
+          {/* Grid */}
           <button
             type="button"
-            onClick={() => setFlashOn((f) => !f)}
-            aria-label="Flash"
-            className="flex flex-col items-center gap-0.5 min-w-[44px] shrink-0"
+            onClick={() => setShowGrid((g) => !g)}
+            aria-label="Grid"
+            className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center shadow transition-transform active:scale-95 ${
+              showGrid ? 'bg-[#25F4EE] text-black' : 'bg-black/45 text-white hover:bg-black/65'
+            }`}
           >
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-colors shadow ${
-                flashOn ? 'bg-[#FACE15] text-black' : 'bg-black/45 text-white hover:bg-black/65'
-              }`}
-            >
-              {flashOn ? <Zap className="w-4 h-4" /> : <ZapOff className="w-4 h-4" />}
-            </div>
-            <span className="text-[10px] font-semibold text-white drop-shadow">
-              {flashOn ? 'Flash ON' : 'Flash'}
-            </span>
+            <Grid3X3 className="w-4 h-4" />
           </button>
 
-          {/* Beauty */}
+          {/* Expand */}
+          <button
+            type="button"
+            onClick={() => setWideFrame((w) => !w)}
+            aria-label="Expand"
+            className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center shadow transition-transform active:scale-95 ${
+              wideFrame ? 'bg-white text-black' : 'bg-black/45 text-white hover:bg-black/65'
+            }`}
+          >
+            <Maximize2 className="w-4 h-4" />
+          </button>
+
+          {/* Beauty (person with red dot) */}
           <button
             type="button"
             onClick={() => {
-              setBeauty((b) => {
-                const next = !b;
-                setDraftSavedToast(next ? '✨ Beauty ON - Uso safi!' : 'Beauty OFF');
-                setTimeout(() => setDraftSavedToast(null), 1800);
-                return next;
-              });
+              setBeauty(true);
+              setShowBeautySlider((s) => !s);
             }}
-            aria-label="Beauty"
-            className="flex flex-col items-center gap-0.5 min-w-[44px] shrink-0"
+            aria-label="Beauty slider"
+            className={`relative w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center shadow transition-transform active:scale-95 ${
+              showBeautySlider ? 'bg-[#FE2C55] text-white' : 'bg-black/45 text-white hover:bg-black/65'
+            }`}
           >
-            <div
-              className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center transition-colors shadow ${
-                beauty ? 'bg-[#FE2C55] text-white' : 'bg-black/45 text-white hover:bg-black/65'
-              }`}
-            >
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] font-semibold text-white drop-shadow">Beauty</span>
+            <Users className="w-4 h-4 text-white" />
+            <span className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-[#FE2C55] border border-black" />
           </button>
 
-          {/* Filters */}
+          {/* Dropdown Extra Tools */}
           <button
             type="button"
-            onClick={() => setShowFiltersSheet(true)}
-            aria-label="Filters"
-            className="flex flex-col items-center gap-0.5 min-w-[44px] shrink-0"
+            onClick={() => setExpandedTools((e) => !e)}
+            aria-label="More tools"
+            className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md flex items-center justify-center text-white shadow transition-transform active:scale-95"
           >
-            <div
-              className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center transition-colors shadow ${
-                filter !== 'none' ? 'bg-white text-black' : 'bg-black/45 text-white hover:bg-black/65'
-              }`}
-            >
-              <Wand2 className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] font-semibold text-white drop-shadow">Filters</span>
+            {expandedTools ? <ChevronUp className="w-4 h-4 text-white" /> : <ChevronDown className="w-4 h-4 text-white" />}
           </button>
+
+          {expandedTools && (
+            <div className="mt-1 flex flex-col items-center gap-2 bg-black/65 backdrop-blur-md rounded-2xl p-1.5 border border-white/15">
+              <button
+                type="button"
+                onClick={() => setShowFiltersSheet(true)}
+                aria-label="Open all filters"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center"
+              >
+                <Wand2 className="w-3.5 h-3.5 text-[#25F4EE]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowSpeedBar((s) => !s)}
+                aria-label="Playback speed"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-[10px] font-bold"
+              >
+                {speed}x
+              </button>
+              <button
+                type="button"
+                onClick={() => setMicMuted((m) => !m)}
+                aria-label="Toggle microphone"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center"
+              >
+                {micMuted ? <MicOff className="w-3.5 h-3.5 text-[#FE2C55]" /> : <Mic className="w-3.5 h-3.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={ongezaMwanga}
+                aria-label="Brightness"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-xs"
+              >
+                ☀️
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Next Button (Cleanly above bottom controls, zero overlap) */}
+        {/* Speed Selector Bar when expanded */}
+        {showSpeedBar && (
+          <div className="absolute top-16 left-3 z-30 flex items-center gap-1 bg-black/75 backdrop-blur-md px-2 py-1 rounded-full border border-white/15">
+            {SPEED_OPTIONS.map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setSpeed(sp)}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  speed === sp ? 'bg-white text-black' : 'text-white/80'
+                }`}
+              >
+                {sp}x
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Inline Beauty 0-100 Slider Overlay */}
+        {showBeautySlider && (
+          <div className="absolute left-4 right-16 top-20 z-30 bg-black/75 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/20 flex items-center gap-2.5 shadow-xl">
+            <span className="text-[11px] font-bold text-[#FE2C55] whitespace-nowrap">Beauty</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={beautify.smoothSkin}
+              onChange={(e) => {
+                const val = Number(e.target.value);
+                setBeauty(val > 0);
+                setBeautify((prev) => ({
+                  ...prev,
+                  smoothSkin: val,
+                  whiten: Math.round(val * 0.7),
+                }));
+              }}
+              aria-label="Beauty smooth strength"
+              className="flex-1 h-1 accent-[#FE2C55]"
+            />
+            <span className="text-[11px] font-bold tabular-nums w-8 text-right">
+              {beautify.smoothSkin}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowBeautySlider(false)}
+              className="text-white/70 hover:text-white"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {/* Next Button when clip captured */}
         {hasClip && (
-          <div className="absolute right-4 bottom-[275px] z-30">
+          <div className="absolute right-4 bottom-[215px] z-30">
             <button
               type="button"
               onClick={handleGoNext}
@@ -3076,7 +3641,7 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() => setStep('gallery')}
                     className="h-12 rounded-2xl bg-[#F1F1F2] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center gap-1.5 font-display font-bold text-xs hover:bg-zinc-200 dark:hover:bg-zinc-800"
                   >
                     <ImagePlus className="w-4 h-4 text-[#25F4EE]" />
@@ -3576,377 +4141,254 @@ export const CreateStudio: React.FC<CreateStudioProps> = ({
           </div>
         )}
 
-        {/* BOTTOM OVERLAY: 10m | 60s | 15s | PHOTO | TEXT, Swipeable Effects, Big White Shutter, View all effects */}
-        <div className="absolute bottom-2 inset-x-0 z-30 flex flex-col items-center gap-1.5 px-2 bg-gradient-to-t from-black/80 via-black/30 to-transparent pt-4 pb-1">
-          {/* Mode Bar: 10m | 60s | 15s | PHOTO | TEXT - zote zionekane kamili bila kukatika */}
-          <div className="w-full max-w-sm mx-auto flex items-center justify-between gap-1 px-2 py-1 text-[11px] sm:text-xs font-bold">
+        {/* BOTTOM OVERLAY: Mode Tabs + Bottom Shooting Row (Effects Carousel with CENTER = Shoot button + Upload right) + View all effects + CAMERA | CREATE */}
+        <div className="absolute bottom-0 inset-x-0 z-30 flex flex-col items-center pb-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent pt-3">
+          {/* Mode Bar: 10m | 60s | 15s | PHOTO | TEXT */}
+          <div className="w-full max-w-sm mx-auto flex items-center justify-center gap-4 px-4 py-1 text-xs font-bold text-white mb-0.5">
             {(['10m', '60s', '15s', 'PHOTO', 'TEXT'] as CameraMode[]).map((m) => {
               const selected = mode === m;
-              const locked10m = m === '10m' && !user.isVip;
               return (
                 <button
                   key={m}
                   type="button"
                   onClick={() => {
-                    if (locked10m) {
-                      onOpenVip?.();
-                      return;
-                    }
                     setBottomStudioTab('CAMERA');
                     setMode(m);
                     setCapturedPhotoUrl(null);
                   }}
-                  className={`px-2.5 sm:px-3 py-1 rounded-full transition-all whitespace-nowrap shrink-0 tracking-wide inline-flex items-center justify-center gap-0.5 ${
+                  className={`px-3 py-1 rounded-full transition-all whitespace-nowrap shrink-0 ${
                     selected
-                      ? 'bg-black text-white font-extrabold border border-white/40 shadow-lg'
-                      : 'text-white/85 hover:text-white font-semibold'
+                      ? 'bg-white text-black font-extrabold shadow-lg'
+                      : 'text-white/80 hover:text-white font-semibold'
                   }`}
                 >
-                  <span>{m}</span>
-                  {locked10m && <Lock className="w-2.5 h-2.5 text-amber-400 shrink-0" />}
+                  {m}
                 </button>
               );
             })}
           </div>
 
-          {/* Swipeable 15 Circular Face Filters Carousel (duara za uso zinatembea, ukisogeza kidole filter inabadilika mara moja) */}
-          {(() => {
-            const swipeEffects: Array<{
-              key: string;
-              label: string;
-              emoji: string;
-              img: string;
-              filterId: VideoFilterId;
-              effectId: VideoEffectId;
-              soundId: string;
-              fallbackTitle: string;
-              isUploadPhoto?: boolean;
-            }> = [
-              {
-                key: 'mdomo_tabasamu',
-                label: 'Mdomo tabasamu',
-                emoji: '😁',
-                img: 'https://randomuser.me/api/portraits/women/44.jpg',
-                filterId: 'sunny',
-                effectId: 'laughing_lips',
-                soundId: 'snd_golden_rooftop',
-                fallbackTitle: 'Golden Rooftop Groove',
-              },
-              {
-                key: 'uso_blue',
-                label: 'Uso blue',
-                emoji: '💙',
-                img: 'https://randomuser.me/api/portraits/women/65.jpg',
-                filterId: 'blue',
-                effectId: 'neon',
-                soundId: 'snd_zaluvia',
-                fallbackTitle: 'Zaluvia',
-              },
-              {
-                key: 'moyo_nyota',
-                label: 'Moyo nyota',
-                emoji: '💖',
-                img: 'https://randomuser.me/api/portraits/women/68.jpg',
-                filterId: 'glow',
-                effectId: 'face_hearts',
-                soundId: 'snd_penzi',
-                fallbackTitle: 'Penzi',
-              },
-              {
-                key: 'rose',
-                label: 'Rose',
-                emoji: '🌹',
-                img: 'https://randomuser.me/api/portraits/women/33.jpg',
-                filterId: 'pink',
-                effectId: 'flowers',
-                soundId: 'snd_forever_young',
-                fallbackTitle: 'Forever Young',
-              },
-              {
-                key: 'gari_game',
-                label: 'Gari game',
-                emoji: '🏎️',
-                img: 'https://randomuser.me/api/portraits/men/45.jpg',
-                filterId: 'vivid',
-                effectId: 'game_car',
-                soundId: 'snd_aminu',
-                fallbackTitle: 'Aminu dantori',
-              },
-              {
-                key: 'bw',
-                label: 'Black & White',
-                emoji: '🎞️',
-                img: 'https://randomuser.me/api/portraits/women/22.jpg',
-                filterId: 'black_white',
-                effectId: 'none',
-                soundId: 'snd_4',
-                fallbackTitle: 'My Own Story',
-              },
-              {
-                key: 'lonely_tree',
-                label: 'Photo Lonely Tree',
-                emoji: '🌳',
-                img: 'https://randomuser.me/api/portraits/men/32.jpg',
-                filterId: 'green',
-                effectId: 'mti',
-                soundId: 'snd_1',
-                fallbackTitle: 'Modern Art Gallery',
-              },
-              {
-                key: 'upload_photo',
-                label: 'Upload a photo',
-                emoji: '🖼️',
-                img: 'https://randomuser.me/api/portraits/women/17.jpg',
-                filterId: 'natural',
-                effectId: 'greenscreen_city',
-                soundId: 'snd_2',
-                fallbackTitle: 'Life Used',
-                isUploadPhoto: true,
-              },
-              {
-                key: 'uso_paka',
-                label: 'Uso wa paka',
-                emoji: '🐱',
-                img: 'https://randomuser.me/api/portraits/women/43.jpg',
-                filterId: 'sweet',
-                effectId: 'animal_cat',
-                soundId: 'snd_6',
-                fallbackTitle: 'Dont Give up',
-              },
-              {
-                key: 'miwani',
-                label: 'Miwani',
-                emoji: '🕶️',
-                img: 'https://randomuser.me/api/portraits/men/64.jpg',
-                filterId: 'cinema',
-                effectId: 'face_sunglasses',
-                soundId: 'snd_aminu',
-                fallbackTitle: 'Aminu dantori',
-              },
-              {
-                key: 'kofia',
-                label: 'Kofia',
-                emoji: '🧢',
-                img: 'https://randomuser.me/api/portraits/men/29.jpg',
-                filterId: 'natural',
-                effectId: 'hat',
-                soundId: 'snd_3',
-                fallbackTitle: 'mchumba',
-              },
-              {
-                key: 'maua',
-                label: 'Maua',
-                emoji: '🌺',
-                img: 'https://randomuser.me/api/portraits/women/76.jpg',
-                filterId: 'sweet',
-                effectId: 'flowers',
-                soundId: 'snd_5',
-                fallbackTitle: 'Zavyre',
-              },
-              {
-                key: 'kawaida',
-                label: 'Uso wa kawaida',
-                emoji: '🙂',
-                img: 'https://randomuser.me/api/portraits/women/65.jpg',
-                filterId: 'natural',
-                effectId: 'none',
-                soundId: 'snd_golden_rooftop',
-                fallbackTitle: 'Golden Rooftop Groove',
-              },
-              {
-                key: 'uso_pink',
-                label: 'Uso wa pink',
-                emoji: '🌷',
-                img: 'https://randomuser.me/api/portraits/women/55.jpg',
-                filterId: 'pink',
-                effectId: 'blur_bg',
-                soundId: 'snd_penzi',
-                fallbackTitle: 'Penzi',
-              },
-              {
-                key: 'uso_mbwa',
-                label: 'Uso wa mbwa',
-                emoji: '🐶',
-                img: 'https://randomuser.me/api/portraits/men/36.jpg',
-                filterId: 'warm',
-                effectId: 'animal_dog',
-                soundId: 'snd_4',
-                fallbackTitle: 'My Own Story',
-              },
-            ];
+          {/* Active Effect Label */}
+          <div className="text-[11px] font-bold text-white/95 tracking-wide drop-shadow mb-0.5">
+            {CAROUSEL_EFFECTS[activeCarouselIdx]?.label || 'No Effect'}
+          </div>
 
-            const applyEffectItem = (item: (typeof swipeEffects)[number], playAudio = true) => {
-              if (activeCircleKey === item.key) return;
-              setActiveCircleKey(item.key);
-              setActiveCustomEffect(null);
-              setActiveEffectUid(null);
-              setFilter(item.filterId);
-              setEffect(item.effectId);
-              if (item.key === 'kawaida') setBeauty(true);
-              if (playAudio) {
-                syncSoundForEffect(item.soundId, item.fallbackTitle);
-              }
-            };
+          {/* SINGLE BOTTOM SHOOTING ROW: Left small icon, CENTER BIG white-ring effect (Tap to Shoot!), Right small square Upload */}
+          <div className="relative w-full max-w-sm h-[84px] flex items-center justify-center my-0.5">
+            <div className="relative w-[216px] h-[84px] flex items-center justify-center overflow-hidden">
+              {/* Fixed Center Shoot Ring (white, or red when recording) */}
+              <div
+                className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[74px] h-[74px] rounded-full border-[4px] z-20 transition-colors ${
+                  isRecording
+                    ? 'border-[#FE2C55] shadow-[0_0_20px_rgba(254,44,85,0.65)]'
+                    : 'border-white shadow-[0_0_18px_rgba(255,255,255,0.5)]'
+                }`}
+              />
 
-            const selectIndexAndCenter = (idx: number, isExplicitTap = false) => {
-              const clamped = Math.max(0, Math.min(swipeEffects.length - 1, idx));
-              const item = swipeEffects[clamped];
-              applyEffectItem(item, true);
-              const container = effectsCarouselRef.current;
-              const child = container?.children[clamped] as HTMLElement | undefined;
-              child?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-              if (isExplicitTap && item.isUploadPhoto) {
-                fileInputRef.current?.click();
-              }
-            };
-
-            return (
               <div
                 ref={effectsCarouselRef}
-                onScroll={(e) => {
-                  const container = e.currentTarget;
-                  const center = container.scrollLeft + container.clientWidth / 2;
-                  let bestIdx = 0;
-                  let bestDist = Infinity;
-                  Array.from(container.children).forEach((el, idx) => {
-                    const htmlEl = el as HTMLElement;
-                    const elCenter = htmlEl.offsetLeft + htmlEl.offsetWidth / 2;
-                    const d = Math.abs(elCenter - center);
-                    if (d < bestDist) {
-                      bestDist = d;
-                      bestIdx = idx;
-                    }
-                  });
-                  const item = swipeEffects[bestIdx];
-                  if (item) applyEffectItem(item, true);
+                onScroll={handleCarouselScroll}
+                onTouchStart={() => soundEngine.unlock()}
+                onPointerDown={(e) => {
+                  soundEngine.unlock();
+                  if (e.pointerType !== 'mouse' || !effectsCarouselRef.current) return;
+                  pointerDragRef.current = {
+                    active: true,
+                    startX: e.clientX,
+                    scrollLeft: effectsCarouselRef.current.scrollLeft,
+                    moved: false,
+                  };
+                }}
+                onPointerMove={(e) => {
+                  if (!pointerDragRef.current.active || !effectsCarouselRef.current) return;
+                  const dx = e.clientX - pointerDragRef.current.startX;
+                  if (Math.abs(dx) > 4) pointerDragRef.current.moved = true;
+                  effectsCarouselRef.current.scrollLeft = pointerDragRef.current.scrollLeft - dx;
+                }}
+                onPointerUp={() => {
+                  if (pointerDragRef.current.active && pointerDragRef.current.moved && effectsCarouselRef.current) {
+                    const snappedIdx = Math.round(effectsCarouselRef.current.scrollLeft / CAROUSEL_ITEM_STEP);
+                    scrollCarouselToIndex(snappedIdx, true);
+                  }
+                  pointerDragRef.current.active = false;
+                }}
+                onPointerCancel={() => {
+                  pointerDragRef.current.active = false;
+                }}
+                onPointerLeave={() => {
+                  if (pointerDragRef.current.active && pointerDragRef.current.moved && effectsCarouselRef.current) {
+                    const snappedIdx = Math.round(effectsCarouselRef.current.scrollLeft / CAROUSEL_ITEM_STEP);
+                    scrollCarouselToIndex(snappedIdx, true);
+                  }
+                  pointerDragRef.current.active = false;
                 }}
                 onWheel={(e) => {
-                  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                    e.currentTarget.scrollLeft += e.deltaY;
+                  soundEngine.unlock();
+                  if (effectsCarouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    effectsCarouselRef.current.scrollLeft += e.deltaY;
                   }
                 }}
-                onTouchStart={(e) => {
-                  swipeTouchStartXRef.current = e.touches[0]?.clientX ?? null;
-                }}
-                onTouchEnd={(e) => {
-                  if (swipeTouchStartXRef.current === null) return;
-                  const endX = e.changedTouches[0]?.clientX ?? swipeTouchStartXRef.current;
-                  const diff = swipeTouchStartXRef.current - endX;
-                  swipeTouchStartXRef.current = null;
-                  if (Math.abs(diff) > 28) {
-                    const curIdx = Math.max(
-                      0,
-                      swipeEffects.findIndex((x) => x.key === activeCircleKey)
-                    );
-                    selectIndexAndCenter(diff > 0 ? curIdx + 1 : curIdx - 1, false);
-                  }
-                }}
-                className="w-full max-w-md flex items-end gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory px-[18%] py-2"
+                style={{ WebkitOverflowScrolling: 'touch' }}
+                className="w-full h-full flex items-center overflow-x-auto snap-x snap-mandatory touch-pan-x overscroll-x-contain no-scrollbar select-none cursor-grab active:cursor-grabbing"
               >
-                {swipeEffects.map((item, idx) => {
-                  const active = (activeCircleKey || 'mdomo_tabasamu') === item.key;
-                  const thumbCss = computeCombinedVideoFilterCss(item.filterId, false);
+                {/* Left spacer so index 0 centers inside the white shoot ring */}
+                <div className="shrink-0" style={{ width: 'calc(50% - 36px)' }} />
+
+                {CAROUSEL_EFFECTS.map((item, idx) => {
+                  const isCenter = idx === activeCarouselIdx;
                   return (
                     <button
                       key={item.key}
                       type="button"
-                      onClick={() => selectIndexAndCenter(idx, true)}
-                      className="flex flex-col items-center gap-1 shrink-0 snap-center transition-transform"
+                      onClick={() => {
+                        soundEngine.unlock();
+                        if (pointerDragRef.current.moved) {
+                          pointerDragRef.current.moved = false;
+                          return;
+                        }
+                        if (isCenter) {
+                          handleShutterPress();
+                        } else {
+                          scrollCarouselToIndex(idx, true);
+                        }
+                      }}
+                      className="w-[72px] h-[84px] shrink-0 snap-center flex items-center justify-center focus:outline-none active:scale-95 transition-transform"
+                      aria-label={isCenter ? `Shoot with ${item.label}` : item.label}
                     >
-                      <div
-                        className={`rounded-full overflow-hidden transition-all duration-200 bg-zinc-900 flex items-center justify-center relative ${
-                          active
-                            ? 'w-16 h-16 border-[3px] border-white ring-2 ring-[#FE2C55] shadow-2xl scale-105'
-                            : 'w-12 h-12 border-2 border-white/65 opacity-85 hover:opacity-100'
-                        }`}
-                      >
-                        <img
-                          src={item.img}
-                          alt={item.label}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
-                          style={{ filter: thumbCss !== 'none' ? thumbCss : undefined }}
-                        />
-                        <span className="absolute bottom-0.5 right-0.5 text-xs drop-shadow">
-                          {item.emoji}
-                        </span>
-                      </div>
-                      <span
-                        className={`whitespace-nowrap transition-colors ${
-                          active
-                            ? 'text-[11px] font-extrabold text-white drop-shadow'
-                            : 'text-[10px] font-medium text-white/75'
-                        }`}
-                      >
-                        {item.label}
-                      </span>
+                      {isCenter && isRecording ? (
+                        <div className="w-[62px] h-[62px] rounded-full bg-black/45 flex items-center justify-center border border-[#FE2C55]">
+                          <div className="w-7 h-7 rounded-md bg-[#FE2C55] flex items-center justify-center shadow-lg">
+                            <Square className="w-4 h-4 fill-white text-white" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div
+                          className={`rounded-full overflow-hidden relative transition-all duration-150 bg-zinc-900 border border-white/30 ${
+                            isCenter
+                              ? 'w-[62px] h-[62px] scale-100 opacity-100 shadow-2xl'
+                              : 'w-[42px] h-[42px] scale-95 opacity-85'
+                          }`}
+                        >
+                          <img
+                            src={item.faceImg}
+                            alt={item.label}
+                            referrerPolicy="no-referrer"
+                            draggable={false}
+                            className="w-full h-full object-cover"
+                          />
+                          {idx === 0 && isCenter ? (
+                            <span
+                              className={`absolute inset-0 flex items-center justify-center ${
+                                mode === 'PHOTO' || mode === 'TEXT'
+                                  ? 'bg-white/20'
+                                  : 'bg-[#FE2C55]/25'
+                              }`}
+                            />
+                          ) : (
+                            <span
+                              className={`absolute bottom-0 right-0 bg-black/55 rounded-tl-md px-0.5 leading-none ${
+                                isCenter ? 'text-[13px]' : 'text-[10px]'
+                              }`}
+                            >
+                              {item.emoji}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </button>
                   );
                 })}
-              </div>
-            );
-          })()}
 
-          {/* Action Row: Effects kushoto, kitufe kikubwa cheupe katikati, Upload kulia */}
-          <div className="w-full max-w-sm flex items-center justify-between px-6 pt-1">
-            {/* Left Effects Button */}
+                {/* Right spacer so last index centers inside the white shoot ring */}
+                <div className="shrink-0" style={{ width: 'calc(50% - 36px)' }} />
+              </div>
+            </div>
+
+            {/* Far right on same shooting row: Small square upload thumbnail */}
             <button
               type="button"
-              onClick={() => setShowEffectsSheet(true)}
-              className="flex flex-col items-center gap-1 w-14"
+              onClick={() => setStep('gallery')}
+              aria-label="Open gallery upload"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl overflow-hidden border-2 border-white bg-zinc-900 shadow-md flex items-center justify-center active:scale-95 transition-transform"
             >
-              <div className="w-11 h-11 rounded-2xl overflow-hidden border-2 border-white/80 bg-zinc-900/90 flex items-center justify-center hover:bg-zinc-800 transition-colors shadow-lg">
-                <Sparkles className="w-5 h-5 text-[#25F4EE]" />
-              </div>
-              <span className="text-[11px] font-bold text-white drop-shadow">Effects</span>
-            </button>
-
-            {/* Center Big White Shutter Button */}
-            <button
-              type="button"
-              onClick={handleShutterPress}
-              aria-label={isRecording ? 'Stop recording' : mode === 'PHOTO' ? 'Capture Photo' : 'Record'}
-              className="w-20 h-20 rounded-full border-[5px] border-white/85 bg-transparent flex items-center justify-center active:scale-95 transition-transform shrink-0 shadow-2xl"
-            >
-              {isRecording ? (
-                <div className="w-8 h-8 rounded-md bg-[#FE2C55] flex items-center justify-center">
-                  <Square className="w-4 h-4 fill-white text-white" />
-                </div>
-              ) : (
-                <div className="w-16 h-16 rounded-full bg-white hover:bg-zinc-100 shadow-xl ring-2 ring-white/50 active:scale-90 transition-transform" />
-              )}
-            </button>
-
-            {/* Right Upload Gallery */}
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="flex flex-col items-center gap-1 w-14"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-zinc-900/90 border-2 border-white/80 flex items-center justify-center hover:bg-zinc-800 transition-colors shadow-lg">
-                <ImagePlus className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-[11px] font-bold text-white drop-shadow">Upload</span>
+              <img
+                src={capturedPhotoUrl || ASSET_IMAGES.danceCover}
+                alt="Upload"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-[#FE2C55] border border-white" />
             </button>
           </div>
 
-          {/* Chini Kabisa: View all effects + Tengeneza Effect Yako */}
-          <div className="w-full flex items-center justify-center gap-2 pt-1 pb-1 px-2">
+          {/* "View all effects" pill with Bookmark + X */}
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900/90 border border-white/15 mb-1.5">
             <button
               type="button"
-              onClick={() => setShowEffectsSheet(true)}
-              className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-bold text-white hover:text-[#25F4EE] hover:bg-black/80 flex items-center gap-1.5 shadow-md transition-all"
+              aria-label="Bookmark current effect"
+              onClick={() => {
+                const key = activeEffectUid || activeCircleKey || effect;
+                setBookmarkedEffects((prev) => {
+                  const next = prev.includes(key) ? prev.filter((x) => x !== key) : [key, ...prev];
+                  try {
+                    localStorage.setItem('shande_up_saved_effects_v1', JSON.stringify(next));
+                  } catch {
+                    // ignore
+                  }
+                  return next;
+                });
+              }}
+              className="text-white/80 hover:text-[#FACE15]"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#25F4EE]" />
-              <span>View all effects</span>
+              <Bookmark
+                className={`w-3.5 h-3.5 ${
+                  bookmarkedEffects.includes(activeEffectUid || activeCircleKey || effect)
+                    ? 'fill-[#FACE15] text-[#FACE15]'
+                    : ''
+                }`}
+              />
             </button>
             <button
               type="button"
-              onClick={() => setShowEffectHouseModal(true)}
-              className="px-3.5 py-1.5 rounded-full bg-[#FE2C55]/90 hover:bg-[#FE2C55] border border-white/25 text-xs font-bold text-white flex items-center gap-1.5 shadow-md transition-all"
+              onClick={() => setShowEffectsSheet(true)}
+              className="text-[11px] font-bold text-white px-1"
             >
-              <Wand2 className="w-3.5 h-3.5 text-white" />
-              <span>Tengeneza Effect Yako</span>
+              View all effects
+            </button>
+            <button
+              type="button"
+              aria-label="Clear effect"
+              onClick={() => {
+                scrollCarouselToIndex(0, true);
+                setEffect('none');
+                setFilter('natural');
+                setActiveCustomEffect(null);
+              }}
+              className="w-4 h-4 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center"
+            >
+              <X className="w-2.5 h-2.5 text-white" />
+            </button>
+          </div>
+
+          {/* Very bottom: Black bar CAMERA | CREATE */}
+          <div className="w-full h-11 bg-black flex items-center justify-center gap-12 text-xs font-bold tracking-wider pt-0.5 pb-1.5">
+            <button
+              type="button"
+              onClick={() => setBottomStudioTab('CAMERA')}
+              className={`text-white font-extrabold pb-1 border-b-2 ${
+                bottomStudioTab === 'CAMERA' ? 'border-white' : 'border-transparent text-white/60'
+              }`}
+            >
+              CAMERA
+            </button>
+            <button
+              type="button"
+              onClick={() => setBottomStudioTab('CREATE')}
+              className={`text-white font-extrabold pb-1 border-b-2 ${
+                bottomStudioTab === 'CREATE' ? 'border-white' : 'border-transparent text-white/60'
+              }`}
+            >
+              CREATE
             </button>
           </div>
 
